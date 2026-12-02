@@ -85,23 +85,28 @@ nav.menu a:hover{border-bottom-color:#146DA5}
 .flag i:nth-child(3){flex:1;background:var(--flag-r)}
 
 /* Portada */
-.hero{background:var(--surface);color:var(--ink);position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
-.hero::after{content:"";position:absolute;right:-90px;top:-90px;width:380px;height:380px;border-radius:50%;border:38px solid color-mix(in srgb,var(--primary) 9%,transparent);pointer-events:none}
+.hero{background:radial-gradient(ellipse 60% 70% at 70% 45%,rgba(27,92,154,.75) 0%,transparent 70%),linear-gradient(135deg,#071731 0%,#0C2A54 55%,#0A2147 100%);color:#fff;position:relative;overflow:hidden;border-bottom:1px solid #0A2147}
+.hero::before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' fill='none' stroke='%235AB0E8' stroke-width='1.2'%3E%3Cpath d='M0 40h50l20 20h40M160 40h-30M80 0v30l15 15M40 160v-40l20-20h50l15-15v-25M0 120h25M160 120h-35l-15 15v25'/%3E%3Cg fill='%235AB0E8' stroke='none'%3E%3Ccircle cx='110' cy='60' r='3'/%3E%3Ccircle cx='95' cy='45' r='3'/%3E%3Ccircle cx='125' cy='55' r='3'/%3E%3Ccircle cx='25' cy='120' r='3'/%3E%3Ccircle cx='125' cy='120' r='3'/%3E%3C/g%3E%3C/svg%3E");background-size:160px 160px;opacity:.16;pointer-events:none}
 .hero .wrap{position:relative;z-index:1}
 .contact .eyebrow{color:var(--sun)}
-.hero .eyebrow{color:var(--accent)}
-.hero .wrap{padding-block:56px 64px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:48px;align-items:end}
-.hero h1{font-size:clamp(2.3rem,5.4vw,4rem);font-weight:800;letter-spacing:-.01em;margin-top:14px}
-.hero h1{color:var(--ink)}
-.hero h1 span{color:var(--primary);background:linear-gradient(transparent 68%,color-mix(in srgb,var(--sun) 75%,transparent) 68%,color-mix(in srgb,var(--sun) 75%,transparent) 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.hero .lead{margin-top:20px;font-size:1.12rem;color:var(--muted);max-width:60ch}
-.hero .lead strong{color:var(--ink)}
-.hero .facts span{color:var(--muted)}
-.hero .btn.solid{background:var(--navy);color:#fff}
-.hero .btn.solid:hover{background:var(--primary)}
-.hero-photo{margin:0 0 20px;position:relative}
-.hero-photo img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:60% 40%;border-radius:10px;border:1px solid var(--line);box-shadow:0 18px 40px -22px color-mix(in srgb,var(--navy) 60%,transparent)}
-.hero-photo figcaption{position:absolute;left:12px;bottom:12px;background:var(--navy);color:#fff;font-size:.78rem;font-weight:600;padding:6px 10px;border-radius:4px;max-width:calc(100% - 24px)}
+.hero .eyebrow{color:var(--sun)}
+.hero .wrap{padding-block:44px 0;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.55fr);gap:8px;align-items:end}
+.hero-text{padding-bottom:44px;align-self:center}
+.hero h1{font-size:clamp(2rem,3.5vw,2.9rem);font-weight:800;letter-spacing:-.01em;margin-top:12px;color:#fff}
+.hero h1 span{color:#fff;background:linear-gradient(transparent 68%,rgba(255,225,10,.55) 68%,rgba(255,225,10,.55) 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hero h1 em{font-style:normal;color:#8FD0FF;text-shadow:0 0 22px rgba(90,176,232,.55)}
+.hero .ia-tag{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:5px 12px 5px 6px;border:1px solid rgba(90,176,232,.6);border-radius:999px;background:rgba(9,27,56,.6);font-family:var(--f-mono);font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;color:#CFE8FB}
+.hero .ia-tag b{white-space:nowrap;flex:none;background:#FFE10A;color:#0C2A54;border-radius:999px;padding:2px 8px;font-family:var(--f-display);letter-spacing:0}
+.hero .lead{margin-top:18px;font-size:1.08rem;color:#C9D6EA;max-width:56ch}
+.hero .lead strong{color:#fff}
+.hero .btn.ghost{border-color:rgba(255,255,255,.35);color:#fff}
+.hero .btn.ghost:hover{border-color:#8FD0FF;color:#8FD0FF}
+.hero .facts{margin-top:28px;border-top-color:rgba(255,255,255,.16)}
+.hero .facts div{border-color:rgba(255,255,255,.16)}
+.hero .facts strong{color:#FFE10A}
+.hero .facts span{color:#B9CAE3}
+.hero-scene{margin:0 -96px 0 -24px}
+.hero-scene img{display:block;width:100%;height:auto}
 .bpm-photo{margin:0 0 32px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
 .bpm-photo img{display:block;width:100%;height:100%;min-height:260px;object-fit:cover;object-position:60% 40%}
 .bpm-photo figcaption{padding:24px;display:flex;flex-direction:column;justify-content:center;gap:8px;font-size:.95rem;color:var(--muted)}
@@ -221,7 +226,9 @@ footer{background:var(--band);color:var(--band-muted);border-top:1px solid rgba(
 footer .wrap{padding-block:22px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 @media (max-width:900px){
-  .hero .wrap{grid-template-columns:1fr;gap:36px;padding-block:40px 48px}
+  .hero .wrap{grid-template-columns:1fr;gap:8px;padding-block:34px 0}
+  .hero-text{padding-bottom:8px}
+  .hero-scene{margin:0 -16px}
   .team{grid-template-columns:1fr 1fr}
   .lead-card{grid-template-columns:1fr}
   .cols{grid-template-columns:1fr}
@@ -536,26 +543,27 @@ a.chip:hover{border-color:var(--primary);color:var(--primary)}
 
 <div class="hero" id="inicio">
   <div class="wrap">
-    <div>
+    <div class="hero-text">
       <p class="eyebrow">Pasto, Nariño · Colombia</p>
-      <h1>Fortalecemos <span>su organización</span> con sistemas de gestión que cumplen la ley.</h1>
+      <p class="ia-tag"><b>ISO + IA</b>Sistemas de Gestión Inteligentes</p>
+      <h1>Fortalecemos <span>su organización</span> con sistemas de gestión <em>inteligentes</em> que cumplen la ley.</h1>
       <p class="lead">Desde 2001 analizamos, diagnosticamos, diseñamos, documentamos, implementamos, mantenemos y auditamos sistemas integrados de gestión para empresas públicas y privadas. Hoy los llevamos a <strong>Sistemas de Gestión Inteligentes</strong>: registros digitales, tableros de indicadores y herramientas de IA. Cada entregable cita la norma que lo exige.</p>
       <div class="cta-row">
         <a class="btn solid" href="#contacto">Solicitar diagnóstico</a>
         <a class="btn wa-btn" href="https://wa.me/573207277898?text=Hola%20Qualex%2C%20quiero%20agendar%20un%20diagn%C3%B3stico%20de%20mi%20sistema%20de%20gesti%C3%B3n." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.6-4.2A8.5 8.5 0 1 1 20.5 11.6z"/><path d="M9 8.6c.2 2.9 2.4 5.3 5.4 5.9l1.1-1.2-1.8-.9-.8.8a4.6 4.6 0 0 1-2.4-2.4l.8-.8-.9-1.8z"/></svg>WhatsApp</a>
-        <a class="btn ghost" href="#equipo">Conocer el equipo</a>
+        <a class="btn ghost" href="#inteligentes">Gestión con IA</a>
       </div>
-    </div>
-    <div>
-      <figure class="hero-photo">
-        <img src="assets/fotos/capacitacion-bpm-consultor.webp" width="1400" height="1038" alt="Consultor líder de Qualex dictando una capacitación en buenas prácticas de manufactura" fetchpriority="high">
-        <figcaption>Capacitación en buenas prácticas de manufactura</figcaption>
-      </figure>
       <div class="facts" aria-label="Qualex en cifras">
         <div><strong>+150</strong><span>Organizaciones públicas y privadas acompañadas</span></div>
         <div><strong>ISO + IA</strong><span>Sistemas de gestión inteligentes</span></div>
       </div>
     </div>
+    <figure class="hero-scene">
+      <picture>
+        <source media="(max-width:900px)" srcset="assets/fotos/hero-gestion-ia-movil.webp" width="900" height="971">
+        <img src="assets/fotos/hero-gestion-ia.webp" width="1500" height="1255" fetchpriority="high" alt="Montaje gráfico: Ximena Arteaga Oviedo y Juan Manuel López Chávez, consultores de Qualex con chaleco institucional, conversan frente a un núcleo de gestión inteligente con IA y el ciclo PHVA, conectado a ISO 9001, ISO 45001, ISO 14001, ISO 22000, ISO/IEC 27001, ISO 31000, Ley 1581 de 2012, PESV y NTC 6503">
+      </picture>
+    </figure>
   </div>
 </div>
 
