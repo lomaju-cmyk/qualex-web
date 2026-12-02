@@ -6,7 +6,7 @@ Sitio estático (HTML + CSS + JS, sin compilación).
 - `assets/`: logo de Qualex y logos de clientes (`assets/clientes/*.webp`).
 - `robots.txt`: permite la indexación.
 
-Publicación: Netlify o Cloudflare Pages, conectados a este repositorio (rama `main`, sin comando de compilación, carpeta de publicación `/`).
+Publicación: GitHub Pages desde la rama `main`, carpeta `/` (sin compilación): https://lomaju-cmyk.github.io/qualex-web/. El archivo `.nojekyll` hace que GitHub sirva los archivos tal cual. Netlify (https://qualex-consultorias.netlify.app) queda como copia secundaria.
 
 ## Google Search Console
 
