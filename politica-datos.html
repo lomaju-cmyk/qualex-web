@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#173967">
+<link rel="icon" type="image/png" href="assets/qualex-logo.png">
+<title>Política de datos personales · Qualex</title>
+<meta name="description" content="Política de tratamiento de datos personales de Qualex Consultorías Sistemas de Gestión, conforme a la Ley 1581 de 2012 y el Decreto 1074 de 2015.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#F2F5FA;--surface:#FFFFFF;--ink:#12233F;--muted:#4E5D75;--line:#D3DCEA;
+  --primary:#146DA5;--navy:#173967;--accent:#C2380A;--sun:#FFE10A;--chip:#E4ECF7;
+  --flag-y:#FFE600;--flag-b:#27487B;--flag-r:#CD3301;
+  --f-display:"Nunito","Arial Rounded MT Bold",Arial,sans-serif;
+  --f-body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0B1424;--surface:#111E33;--ink:#E6EDF8;--muted:#A3B2C9;--line:#22324C;--primary:#5AB0E8;--accent:#FF7A4D;--chip:#172A47;
+}}
+:root[data-theme="dark"]{
+  --bg:#0B1424;--surface:#111E33;--ink:#E6EDF8;--muted:#A3B2C9;--line:#22324C;--primary:#5AB0E8;--accent:#FF7A4D;--chip:#172A47;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.04rem/1.65 var(--f-body)}
+a{color:var(--primary)}
+.top{background:#fff;border-bottom:1px solid var(--line)}
+.top .in{max-width:1120px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.top img{height:56px;width:auto;display:block}
+.top nav a{color:#173967;font:700 .95rem var(--f-display);text-decoration:none;margin-left:18px}
+.top nav a:hover{color:#146DA5}
+.flag{display:flex;height:6px}.flag i{display:block}
+.flag i:nth-child(1){flex:2;background:var(--flag-y)}.flag i:nth-child(2){flex:1;background:var(--flag-b)}.flag i:nth-child(3){flex:1;background:var(--flag-r)}
+main{max-width:1120px;margin:0 auto;padding:40px 16px 64px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:40px;align-items:start}
+.toc{position:sticky;top:20px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px}
+.toc p{margin:0 0 8px;font:500 .74rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.toc ol{margin:0;padding-left:20px;display:grid;gap:4px;font-size:.92rem}
+.toc a{color:var(--ink);text-decoration:none}.toc a:hover{color:var(--primary)}
+article{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,4vw,44px);min-width:0}
+.eyebrow{font:500 .78rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0}
+h1{font:800 clamp(1.7rem,3.6vw,2.4rem)/1.15 var(--f-display);margin:8px 0 12px;color:var(--ink)}
+h2{font:800 1.3rem/1.25 var(--f-display);margin:36px 0 10px;padding-top:12px;border-top:1px solid var(--line);scroll-margin-top:20px}
+h3{font:700 1.05rem var(--f-display);margin:20px 0 6px}
+p,li{color:var(--ink)}
+.lead{color:var(--muted);font-size:1.08rem}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.meta span{background:var(--chip);border-radius:999px;padding:4px 12px;font-size:.88rem}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0;background:color-mix(in srgb,var(--primary) 4%,var(--surface))}
+.card dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px}
+.card dt{font-weight:700}.card dd{margin:0;overflow-wrap:anywhere}
+.law{font:500 .8rem var(--f-mono);color:var(--primary)}
+.pend{background:#FFF3BF;color:#7A4B00;border:1px dashed #C99700;border-radius:6px;padding:0 6px;font-weight:700}
+.steps{counter-reset:s;list-style:none;padding:0;display:grid;gap:10px}
+.steps li{counter-increment:s;position:relative;padding:12px 14px 12px 50px;border:1px solid var(--line);border-radius:10px}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:12px;width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font:700 .8rem var(--f-display)}
+table{width:100%;border-collapse:collapse;font-size:.95rem;margin:10px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--chip)}
+.tbl{overflow-x:auto}
+footer{background:#173967;color:#B9CAE3;font-size:.9rem}
+footer .in{max-width:1120px;margin:0 auto;padding:20px 16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:#F1F5FB}
+@media (max-width:900px){main{grid-template-columns:1fr}.toc{position:static}}
+@media (max-width:560px){.top nav a{margin:0 14px 0 0}.card dl{grid-template-columns:1fr}.card dt{margin-top:6px}}
+@media print{.top nav,.toc,footer{display:none}main{display:block}article{border:0}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="in">
+    <a href="index.html" aria-label="Qualex, volver al inicio"><img src="assets/qualex-logo.png" width="700" height="241" alt="Qualex Consultorías Sistemas Gestión"></a>
+    <nav aria-label="Navegación"><a href="index.html">Inicio</a><a href="index.html#servicios">Servicios</a><a href="index.html#contacto">Contacto</a></nav>
+  </div>
+  <div class="flag" aria-hidden="true"><i></i><i></i><i></i></div>
+</header>
+
+<main>
+  <nav class="toc" aria-label="Contenido">
+    <p>Contenido</p>
+    <ol>
+      <li><a href="#responsable">Responsable</a></li>
+      <li><a href="#marco">Marco legal</a></li>
+      <li><a href="#definiciones">Definiciones</a></li>
+      <li><a href="#principios">Principios</a></li>
+      <li><a href="#datos">Datos y titulares</a></li>
+      <li><a href="#finalidades">Finalidades</a></li>
+      <li><a href="#sensibles">Datos sensibles y menores</a></li>
+      <li><a href="#autorizacion">Autorización</a></li>
+      <li><a href="#derechos">Derechos del titular</a></li>
+      <li><a href="#deberes">Deberes de Qualex</a></li>
+      <li><a href="#procedimiento">Consultas y reclamos</a></li>
+      <li><a href="#terceros">Transmisión y transferencia</a></li>
+      <li><a href="#seguridad">Seguridad</a></li>
+      <li><a href="#web">Este sitio web</a></li>
+      <li><a href="#conservacion">Conservación</a></li>
+      <li><a href="#vigencia">Vigencia y cambios</a></li>
+    </ol>
+  </nav>
+
+  <article>
+    <p class="eyebrow">Protección de datos personales</p>
+    <h1>Política de tratamiento de datos personales</h1>
+    <p class="lead">Qualex Consultorías Sistemas de Gestión respeta el derecho de todas las personas a conocer, actualizar y rectificar la información que se haya recogido sobre ellas. Esta política explica qué datos personales tratamos, para qué, y cómo puede ejercer sus derechos.</p>
+    <div class="meta"><span>Versión 1</span><span>Vigente desde: 2 de diciembre de 2026</span><span>Ley 1581 de 2012 · Decreto 1074 de 2015</span></div>
+
+    <h2 id="responsable">1. Responsable del tratamiento</h2>
+    <div class="card">
+      <dl>
+        <dt>Responsable</dt><dd><span class="pend">[Nombre o razón social exacta, como figura en el RUT]</span></dd>
+        <dt>Nombre comercial</dt><dd>Qualex “Consultorías Sistemas de Gestión”</dd>
+        <dt>NIT</dt><dd><span class="pend">[NIT]</span></dd>
+        <dt>Matrícula mercantil</dt><dd>No. 201532 · Cámara de Comercio de Pasto</dd>
+        <dt>Domicilio</dt><dd>San Juan de Pasto, Nariño, Colombia</dd>
+        <dt>Dirección</dt><dd><span class="pend">[Dirección física de notificaciones]</span></dd>
+        <dt>Correo para datos personales</dt><dd><a href="mailto:lomaju@gmail.com?subject=Datos%20personales%20-%20Consulta%20o%20reclamo" target="_blank" rel="noopener">lomaju@gmail.com</a></dd>
+        <dt>Teléfono y WhatsApp</dt><dd>320 727 7898 · 320 727 7902</dd>
+      </dl>
+    </div>
+    <p class="law">Ley 1581 de 2012, art. 3, lit. e · Decreto 1074 de 2015, art. 2.2.2.25.3.1</p>
+
+    <h2 id="marco">2. Marco legal</h2>
+    <ul>
+      <li><b>Constitución Política de Colombia</b>, artículo 15: derecho a la intimidad y a conocer, actualizar y rectificar la información recogida en bases de datos (hábeas data).</li>
+      <li><b>Ley Estatutaria 1581 de 2012</b>: disposiciones generales para la protección de datos personales.</li>
+      <li><b>Decreto 1074 de 2015</b> (Decreto Único Reglamentario del Sector Comercio, Industria y Turismo), Libro 2, Parte 2, Título 2, <b>Capítulo 25</b>, que compiló el Decreto 1377 de 2013, y <b>Capítulo 26</b>, que compiló el Decreto 886 de 2014 sobre el Registro Nacional de Bases de Datos.</li>
+      <li>Instrucciones de la <b>Superintendencia de Industria y Comercio (SIC)</b>, autoridad de protección de datos personales.</li>
+    </ul>
+
+    <h2 id="definiciones">3. Definiciones</h2>
+    <p>Tomadas del artículo 3 de la Ley 1581 de 2012 y del artículo 2.2.2.25.1.3 del Decreto 1074 de 2015:</p>
+    <ul>
+      <li><b>Autorización:</b> consentimiento previo, expreso e informado del titular para el tratamiento de sus datos personales.</li>
+      <li><b>Aviso de privacidad:</b> comunicación verbal o escrita que informa al titular sobre la existencia de esta política, la forma de acceder a ella y las finalidades del tratamiento.</li>
+      <li><b>Base de datos:</b> conjunto organizado de datos personales objeto de tratamiento.</li>
+      <li><b>Dato personal:</b> cualquier información vinculada o que pueda asociarse a una o varias personas naturales determinadas o determinables.</li>
+      <li><b>Dato sensible:</b> el que afecta la intimidad del titular o cuyo uso indebido puede generar discriminación, como los datos de salud, biométricos, origen racial o étnico, orientación política, convicciones religiosas o pertenencia a sindicatos (Ley 1581, art. 5).</li>
+      <li><b>Encargado del tratamiento:</b> persona que trata datos personales por cuenta del responsable.</li>
+      <li><b>Responsable del tratamiento:</b> persona que decide sobre la base de datos y su tratamiento.</li>
+      <li><b>Titular:</b> persona natural cuyos datos personales son objeto de tratamiento.</li>
+      <li><b>Tratamiento:</b> cualquier operación sobre datos personales, como recolección, almacenamiento, uso, circulación o supresión.</li>
+      <li><b>Transferencia:</b> envío de datos a un receptor que es a su vez responsable del tratamiento, dentro o fuera de Colombia.</li>
+      <li><b>Transmisión:</b> comunicación de datos a un encargado, dentro o fuera de Colombia, para que los trate por cuenta del responsable.</li>
+    </ul>
+
+    <h2 id="principios">4. Principios</h2>
+    <p>Qualex aplica los principios del artículo 4 de la Ley 1581 de 2012: <b>legalidad</b>, <b>finalidad</b>, <b>libertad</b>, <b>veracidad o calidad</b>, <b>transparencia</b>, <b>acceso y circulación restringida</b>, <b>seguridad</b> y <b>confidencialidad</b>.</p>
+
+    <h2 id="datos">5. Datos que tratamos y de quién</h2>
+    <div class="tbl">
+    <table>
+      <thead><tr><th>Titulares</th><th>Datos que pueden tratarse</th></tr></thead>
+      <tbody>
+        <tr><td>Clientes y sus contactos</td><td>Nombre, cargo, empresa, teléfono, correo electrónico y la información que entreguen para el diagnóstico o la prestación del servicio.</td></tr>
+        <tr><td>Trabajadores y contratistas de empresas clientes</td><td>Cuando el cliente nos encarga la gestión de afiliaciones o del SG-SST: datos de identificación y contacto, cargo, fecha de ingreso o retiro, entidades de seguridad social (EPS, fondo de pensiones, ARL y caja de compensación) y la información que exijan esos trámites.</td></tr>
+        <tr><td>Participantes en cursos y capacitaciones</td><td>Nombre, documento de identidad, empresa, cargo, asistencia y resultados de evaluación, para expedir certificados.</td></tr>
+        <tr><td>Proveedores y aliados</td><td>Datos de identificación, contacto y facturación.</td></tr>
+        <tr><td>Aspirantes y colaboradores de Qualex</td><td>Hoja de vida, formación, experiencia y datos de contacto.</td></tr>
+        <tr><td>Personas que nos escriben</td><td>Nombre, teléfono, correo y el contenido del mensaje enviado por correo electrónico o WhatsApp.</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2 id="finalidades">6. Finalidades del tratamiento</h2>
+    <ol>
+      <li>Atender solicitudes de información, cotizaciones y diagnósticos.</li>
+      <li>Prestar los servicios contratados: análisis, diagnóstico, diseño, documentación, implementación, mantenimiento, mejora y auditoría de sistemas de gestión.</li>
+      <li>Gestionar, por encargo del empleador, la afiliación de trabajadores y contratistas y el reporte de novedades ante EPS, fondos de pensiones, ARL y cajas de compensación familiar.</li>
+      <li>Organizar cursos y capacitaciones, registrar asistencia, evaluar y expedir certificados.</li>
+      <li>Facturar, cobrar y cumplir obligaciones contables, tributarias y legales.</li>
+      <li>Enviar información sobre servicios, normatividad y convocatorias a cursos, cuando el titular lo haya autorizado. Puede pedir que dejemos de enviarla en cualquier momento.</li>
+      <li>Atender requerimientos de autoridades administrativas o judiciales competentes.</li>
+    </ol>
+    <p>Los datos no se usarán para finalidades distintas a las informadas al momento de recolectarlos.</p>
+
+    <h2 id="sensibles">7. Datos sensibles y datos de niños, niñas y adolescentes</h2>
+    <p><b>Datos sensibles.</b> Solo se tratan cuando son indispensables para el servicio, con autorización explícita del titular o en los casos que permite el artículo 6 de la Ley 1581 de 2012. El titular no está obligado a autorizar el tratamiento de datos sensibles.</p>
+    <p><b>Niños, niñas y adolescentes.</b> Sus datos se tratan respetando su interés superior y sus derechos fundamentales, con autorización de su representante legal (Ley 1581, art. 7; Decreto 1074 de 2015, art. 2.2.2.25.2.9). Esto aplica, por ejemplo, a menores de edad que participen en cursos de manipulación de alimentos. Qualex no publica documentos de identidad ni datos de menores en su sitio web ni en redes sociales.</p>
+
+    <h2 id="autorizacion">8. Autorización</h2>
+    <p>Qualex solicita la autorización del titular a más tardar al momento de recolectar sus datos, por escrito, de forma oral o mediante conductas inequívocas que permitan concluir que la otorgó, y conserva prueba de ella (Ley 1581, art. 9; Decreto 1074 de 2015, arts. 2.2.2.25.2.2 y 2.2.2.25.2.4).</p>
+    <p>No se requiere autorización en los casos del artículo 10 de la Ley 1581 de 2012, entre ellos: información requerida por una entidad pública en ejercicio de sus funciones, datos de naturaleza pública, urgencias médicas o sanitarias, y fines históricos, estadísticos o científicos.</p>
+    <p>Cuando un cliente nos entrega datos de sus trabajadores o contratistas para gestionar afiliaciones o el SG-SST, el cliente actúa como responsable y debe contar con la autorización de esas personas; Qualex los trata como encargado, por cuenta del cliente y solo para el servicio contratado.</p>
+
+    <h2 id="derechos">9. Derechos del titular</h2>
+    <p>Según el artículo 8 de la Ley 1581 de 2012, usted tiene derecho a:</p>
+    <ol type="a">
+      <li>Conocer, actualizar y rectificar sus datos personales.</li>
+      <li>Solicitar prueba de la autorización otorgada, salvo cuando no se requiera.</li>
+      <li>Ser informado, previa solicitud, del uso que se ha dado a sus datos.</li>
+      <li>Presentar quejas ante la Superintendencia de Industria y Comercio por infracciones a la ley, después de agotar el trámite de consulta o reclamo ante Qualex.</li>
+      <li>Revocar la autorización o solicitar la supresión de sus datos cuando no se respeten los principios, derechos y garantías legales. La supresión no procede cuando exista un deber legal o contractual de conservarlos.</li>
+      <li>Acceder en forma gratuita a sus datos personales.</li>
+    </ol>
+
+    <h2 id="deberes">10. Deberes de Qualex</h2>
+    <p>Como responsable, Qualex cumple los deberes del artículo 17 de la Ley 1581 de 2012; entre ellos: garantizar el ejercicio del hábeas data, conservar copia de la autorización, informar la finalidad del tratamiento, conservar la información con seguridad, mantenerla veraz y actualizada, tramitar consultas y reclamos en los plazos legales, e informar a la SIC sobre violaciones a los códigos de seguridad. Como encargado, cumple los deberes del artículo 18.</p>
+
+    <h2 id="procedimiento">11. Cómo presentar consultas y reclamos</h2>
+    <p><b>Área responsable:</b> la dirección de Qualex atiende las peticiones, consultas y reclamos sobre datos personales por los canales de la sección 1.</p>
+    <h3>Consultas</h3>
+    <p>Para conocer qué información suya tenemos. Se responden en un máximo de <b>10 días hábiles</b> desde su recibo. Si no es posible en ese plazo, le informaremos el motivo y la nueva fecha, que no superará <b>5 días hábiles</b> adicionales <span class="law">(Ley 1581, art. 14)</span>.</p>
+    <h3>Reclamos</h3>
+    <p>Para corregir, actualizar o suprimir datos, revocar la autorización o señalar un incumplimiento <span class="law">(Ley 1581, art. 15)</span>:</p>
+    <ol class="steps">
+      <li>Envíe su reclamo al correo de la sección 1 con: su nombre e identificación, la descripción de los hechos, la dirección o correo donde quiere recibir respuesta y los documentos que quiera hacer valer.</li>
+      <li>Si el reclamo está incompleto, le pediremos dentro de los <b>5 días</b> siguientes que lo complete. Si pasan <b>2 meses</b> sin que lo haga, se entenderá que desistió.</li>
+      <li>Dentro de los <b>2 días hábiles</b> siguientes a recibir el reclamo completo, incluiremos en la base de datos la leyenda “reclamo en trámite”.</li>
+      <li>Responderemos en un máximo de <b>15 días hábiles</b>. Si no es posible, le informaremos el motivo y la nueva fecha, que no superará <b>8 días hábiles</b> adicionales.</li>
+    </ol>
+    <p>Solo después de agotar este trámite ante Qualex puede presentar una queja ante la Superintendencia de Industria y Comercio <span class="law">(Ley 1581, art. 16)</span>.</p>
+
+    <h2 id="terceros">12. Transmisión y transferencia de datos</h2>
+    <p>Para prestar los servicios, Qualex puede compartir datos con:</p>
+    <ul>
+      <li><b>Entidades del Sistema de Seguridad Social Integral</b> (EPS, fondos de pensiones, ARL y cajas de compensación) y operadores de la PILA, cuando el cliente nos encarga afiliaciones o novedades.</li>
+      <li><b>Organismos certificadores, autoridades y entidades públicas</b>, cuando el servicio o la ley lo exijan.</li>
+      <li><b>Proveedores tecnológicos</b> que actúan como encargados, como servicios de correo electrónico, mensajería y almacenamiento en la nube. Algunos de ellos guardan la información en servidores ubicados fuera de Colombia.</li>
+    </ul>
+    <p>Las transferencias internacionales se realizan conforme al artículo 26 de la Ley 1581 de 2012, y las transmisiones a encargados, conforme a los artículos 2.2.2.25.5.1 y 2.2.2.25.5.2 del Decreto 1074 de 2015.</p>
+
+    <h2 id="seguridad">13. Seguridad de la información</h2>
+    <p>Qualex adopta medidas técnicas, humanas y administrativas para proteger los datos contra adulteración, pérdida, consulta, uso o acceso no autorizado: acceso restringido a la información, contraseñas y verificación en dos pasos en las cuentas de trabajo, copias de respaldo y compromisos de confidencialidad con quienes tratan los datos.</p>
+
+    <h2 id="web">14. Este sitio web</h2>
+    <ul>
+      <li>El sitio no tiene formularios de registro. Los botones de correo y WhatsApp abren su propia aplicación, y los datos que usted envíe por esos medios se tratan conforme a esta política.</li>
+      <li>El sitio no usa cookies de publicidad ni herramientas de seguimiento propias.</li>
+      <li>El sitio se aloja en Netlify y carga tipografías desde Google Fonts. Como cualquier servidor web, estos proveedores pueden registrar datos técnicos de la visita, como la dirección IP y el navegador.</li>
+      <li>Los enlaces a WhatsApp, Gmail, Facebook e Instagram llevan a servicios de terceros, que tienen sus propias políticas de privacidad.</li>
+    </ul>
+
+    <h2 id="conservacion">15. Conservación de los datos</h2>
+    <p>Los datos se conservan mientras dure la relación con el titular o con el cliente, y después durante el tiempo necesario para cumplir obligaciones legales y contractuales; por ejemplo, los libros y papeles del comerciante se conservan por 10 años (Ley 962 de 2005, art. 28). Cumplida la finalidad, los datos se suprimen o se anonimizan.</p>
+
+    <h2 id="vigencia">16. Vigencia y cambios</h2>
+    <p>Esta política rige desde el <b>2 de diciembre de 2026</b>. Las bases de datos estarán vigentes mientras se cumplan las finalidades descritas. Cualquier cambio sustancial se publicará en esta página y se comunicará a los titulares antes de su aplicación (Decreto 1074 de 2015, art. 2.2.2.25.2.5).</p>
+  </article>
+</main>
+
+<footer>
+  <div class="in">
+    <span>Qualex “Consultorías Sistemas de Gestión” · Pasto, Nariño</span>
+    <span><a href="index.html">Volver al inicio</a> · <a href="index.html#contacto">Contacto</a></span>
+  </div>
+</footer>
+</body>
+</html>
