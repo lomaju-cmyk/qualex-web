@@ -109,6 +109,7 @@ nav.menu a:hover{border-bottom-color:#146DA5}
 .gal figcaption{padding:14px 16px 16px;font-size:.92rem;color:var(--muted);display:flex;flex-direction:column;gap:4px}
 .gal figcaption b{color:var(--ink);font-size:1rem}
 .gal .ref{font-size:.8rem;color:var(--primary);margin-top:2px}
+@media (min-width:901px){.gal{grid-template-columns:repeat(6,minmax(0,1fr))}.gal figure{grid-column:span 2}.gal figure:nth-child(3n+1):nth-last-child(2),.gal figure:nth-child(3n+2):nth-last-child(1){grid-column:span 3}}
 @media (max-width:900px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.gal{grid-template-columns:1fr}}
 @media (max-width:760px){.bpm-photo{grid-template-columns:1fr}.bpm-photo img{min-height:0;height:auto;aspect-ratio:16/10}}
@@ -178,7 +179,7 @@ section{padding-block:72px}
 .member{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:26px;display:flex;gap:16px;align-items:flex-start;min-width:0}
 .member .d{color:var(--muted);font-size:.94rem;margin-top:8px}
 .m-photo{margin:14px 0 0;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.m-photo img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;object-position:50% 90%}
+.m-photo img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:40% 30%}
 .m-photo figcaption{padding:8px 12px;font-size:.82rem;color:var(--muted)}
 .member .mono-badge{width:58px;height:58px;font-size:1.2rem;background:var(--chip);color:var(--primary);flex:none;box-shadow:0 0 0 3px var(--steel)}
 .member{border-top:4px solid var(--primary)}
@@ -874,6 +875,14 @@ a.chip:hover{border-color:var(--primary);color:var(--primary)}
         <img src="assets/fotos/recorrido-identificacion-peligros.webp" width="1200" height="900" loading="lazy" alt="Consultor de Qualex haciendo un recorrido por la bodega de un cliente junto con su equipo">
         <figcaption><b>Recorrido de inspección</b>Recorrido por las instalaciones con el equipo del cliente para identificar peligros y condiciones a mejorar.<span class="ref">Decreto 1072 de 2015, art. 2.2.4.6.15 · GTC 45</span></figcaption>
       </figure>
+      <figure>
+        <img src="assets/fotos/ximena-plan-emergencias.webp" width="1200" height="900" loading="lazy" alt="Ximena Arteaga, consultora de Qualex, conversando con el personal de cocina de un cliente junto a la camilla de emergencias">
+        <figcaption><b>Socialización del plan de emergencias</b>Repaso con el personal de los recursos para emergencias, como la camilla y la señalización, en su lugar de trabajo.<span class="ref">Decreto 1072 de 2015, art. 2.2.4.6.25</span></figcaption>
+      </figure>
+      <figure>
+        <img src="assets/fotos/ximena-mesa-trabajo.webp" width="1200" height="900" loading="lazy" alt="Equipo de trabajo con computadores portátiles en una mesa de trabajo, con la consultora Ximena Arteaga">
+        <figcaption><b>Mesa de trabajo</b>Sesión de trabajo en equipo para revisar y avanzar la documentación del sistema de gestión.</figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -935,7 +944,7 @@ a.chip:hover{border-color:var(--primary);color:var(--primary)}
 
       <article class="member">
         <div class="mono-badge" aria-hidden="true">XA</div>
-        <div><p class="t">Especialista</p><h3>Ximena Arteaga Oviedo</h3><p class="r">Consultora SIG</p><p class="d">Administradora de Organizaciones, especialista en Alta Gerencia. 10 años en implementación y auditoría de sistemas de calidad, ambiental y SST, en más de 10 organizaciones.</p><figure class="m-photo"><img src="assets/fotos/ximena-reunion-cliente.webp" width="960" height="595" loading="lazy" alt="Ximena Arteaga, consultora de Qualex, en una reunión de trabajo con el representante de una empresa cliente"><figcaption>Reunión de seguimiento con un cliente · 2026</figcaption></figure></div>
+        <div><p class="t">Especialista</p><h3>Ximena Arteaga Oviedo</h3><p class="r">Consultora SIG</p><p class="d">Administradora de Organizaciones, especialista en Alta Gerencia. 10 años en implementación y auditoría de sistemas de calidad, ambiental y SST, en más de 10 organizaciones.</p><figure class="m-photo"><img src="assets/fotos/ximena-capacitacion-personal.webp" width="855" height="641" loading="lazy" alt="Ximena Arteaga, consultora de Qualex, dictando una capacitación al personal de una empresa cliente"><figcaption>Capacitación al personal en las instalaciones del cliente</figcaption></figure></div>
       </article>
       <article class="member">
         <div class="mono-badge" aria-hidden="true">SJ</div>
