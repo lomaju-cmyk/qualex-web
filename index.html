@@ -90,11 +90,9 @@ nav.menu a:hover{border-bottom-color:#146DA5}
 .hero .wrap{position:relative;z-index:1}
 .contact .eyebrow{color:var(--sun)}
 .hero .eyebrow{color:var(--sun)}
-.hero .wrap{padding-block:44px 0;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.55fr);gap:8px;align-items:end}
+.hero .wrap{padding-block:44px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px;align-items:end}
 .hero-text{padding-bottom:44px;align-self:center}
-.hero h1{font-size:clamp(2rem,3.5vw,2.9rem);font-weight:800;letter-spacing:-.01em;margin-top:12px;color:#fff}
-.hero h1 span{color:#fff;background:linear-gradient(transparent 68%,rgba(255,225,10,.55) 68%,rgba(255,225,10,.55) 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.hero h1 em{font-style:normal;color:#8FD0FF;text-shadow:0 0 22px rgba(90,176,232,.55)}
+.hero h1{font-size:min(2.65vw,1.95rem);font-weight:800;letter-spacing:-.01em;margin-top:12px;color:#287CB2;white-space:nowrap}
 .hero .ia-tag{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:5px 12px 5px 6px;border:1px solid rgba(90,176,232,.6);border-radius:999px;background:rgba(9,27,56,.6);font-family:var(--f-mono);font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;color:#CFE8FB}
 .hero .ia-tag b{white-space:nowrap;flex:none;background:#FFE10A;color:#0C2A54;border-radius:999px;padding:2px 8px;font-family:var(--f-display);letter-spacing:0}
 .hero .lead{margin-top:18px;font-size:1.08rem;color:#C9D6EA;max-width:56ch}
@@ -227,6 +225,7 @@ footer .wrap{padding-block:22px;display:flex;justify-content:space-between;gap:1
 
 @media (max-width:900px){
   .hero .wrap{grid-template-columns:1fr;gap:8px;padding-block:34px 0}
+  .hero h1{font-size:min(6vw,2rem)}
   .hero-text{padding-bottom:8px}
   .hero-scene{margin:0 -16px}
   .team{grid-template-columns:1fr 1fr}
@@ -546,7 +545,7 @@ a.chip:hover{border-color:var(--primary);color:var(--primary)}
     <div class="hero-text">
       <p class="eyebrow">Pasto, Nariño · Colombia</p>
       <p class="ia-tag"><b>ISO + IA</b>Sistemas de Gestión Inteligentes</p>
-      <h1>Fortalecemos <span>su organización</span> con sistemas de gestión <em>inteligentes</em> que cumplen la ley.</h1>
+      <h1>Fortalecemos su Organización</h1>
       <p class="lead">Desde 2001 analizamos, diagnosticamos, diseñamos, documentamos, implementamos, mantenemos y auditamos sistemas integrados de gestión para empresas públicas y privadas. Hoy los llevamos a <strong>Sistemas de Gestión Inteligentes</strong>: registros digitales, tableros de indicadores y herramientas de IA. Cada entregable cita la norma que lo exige.</p>
       <div class="cta-row">
         <a class="btn solid" href="#contacto">Solicitar diagnóstico</a>
