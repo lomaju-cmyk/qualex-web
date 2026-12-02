@@ -103,6 +103,14 @@ nav.menu a:hover{border-bottom-color:#146DA5}
 .bpm-photo img{display:block;width:100%;height:100%;min-height:260px;object-fit:cover;object-position:60% 40%}
 .bpm-photo figcaption{padding:24px;display:flex;flex-direction:column;justify-content:center;gap:8px;font-size:.95rem;color:var(--muted)}
 .bpm-photo figcaption b{font-family:var(--f-display);font-size:1.2rem;color:var(--ink)}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.gal figure{margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface);display:flex;flex-direction:column}
+.gal img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.gal figcaption{padding:14px 16px 16px;font-size:.92rem;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+.gal figcaption b{color:var(--ink);font-size:1rem}
+.gal .ref{font-size:.8rem;color:var(--primary);margin-top:2px}
+@media (max-width:900px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.gal{grid-template-columns:1fr}}
 @media (max-width:760px){.bpm-photo{grid-template-columns:1fr}.bpm-photo img{min-height:0;height:auto;aspect-ratio:16/10}}
 .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
 .btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;padding:12px 20px;border-radius:6px;font-size:1rem;border:2px solid transparent;cursor:pointer;font-family:var(--f-body)}
@@ -809,6 +817,42 @@ a.chip:hover{border-color:var(--primary);color:var(--primary)}
       <img src="assets/fotos/capacitacion-en-sitio.webp" width="1400" height="891" loading="lazy" alt="Consultor de Qualex dirigiendo una sesión de formación con el personal de un cliente en sus propias instalaciones">
       <figcaption><b>Trabajamos en sus instalaciones</b>Las visitas, inspecciones y capacitaciones se hacen donde ocurre la operación, con el personal que la ejecuta. Así el sistema de gestión responde a la realidad de cada empresa.</figcaption>
     </figure>
+  </div>
+</section>
+
+<section id="en-campo" aria-labelledby="campo-t">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">En campo</p>
+      <h2 id="campo-t">Así acompañamos a nuestros clientes</h2>
+      <p>Inspecciones, simulacros, entrenamiento de brigadas y capacitaciones realizadas en las instalaciones de empresas de Nariño.</p>
+    </div>
+    <div class="gal">
+      <figure>
+        <img src="assets/fotos/inspeccion-cocina-bpm.webp" width="1200" height="900" loading="lazy" alt="Consultor de Qualex revisando la campana de extracción de una cocina junto a una manipuladora de alimentos">
+        <figcaption><b>Inspección sanitaria de cocina</b>Revisión de instalaciones, equipos, extracción y prácticas del manipulador en la operación real.<span class="ref">Resolución 2674 de 2013</span></figcaption>
+      </figure>
+      <figure>
+        <img src="assets/fotos/simulacro-evacuacion.webp" width="1200" height="900" loading="lazy" alt="Trabajadores trasladando a un compañero en camilla por las escaleras durante un simulacro de evacuación">
+        <figcaption><b>Simulacro de evacuación</b>Traslado de un lesionado en camilla por la ruta de evacuación señalizada.<span class="ref">Decreto 1072 de 2015, art. 2.2.4.6.25</span></figcaption>
+      </figure>
+      <figure>
+        <img src="assets/fotos/brigada-primeros-auxilios.webp" width="1200" height="900" loading="lazy" alt="Consultor de Qualex orientando a integrantes de una brigada durante una práctica de primeros auxilios">
+        <figcaption><b>Entrenamiento de brigada</b>Atención inicial e inmovilización de un lesionado con la brigada de emergencias del cliente.<span class="ref">Decreto 1072 de 2015, art. 2.2.4.6.25</span></figcaption>
+      </figure>
+      <figure>
+        <img src="assets/fotos/capacitacion-extintores.webp" width="1200" height="900" loading="lazy" alt="Capacitación sobre tipos de extintores con trabajadoras de un cliente">
+        <figcaption><b>Uso de extintores</b>Selección del extintor según la clase de fuego, incluido el tipo K para cocinas.<span class="ref">Decreto 1072 de 2015, art. 2.2.4.6.25 · NTC 2885</span></figcaption>
+      </figure>
+      <figure>
+        <img src="assets/fotos/asesoria-punto-venta.webp" width="1200" height="900" loading="lazy" alt="Consultor de Qualex acompañando a un trabajador en el punto de venta de un restaurante">
+        <figcaption><b>Acompañamiento en el puesto de trabajo</b>Ajuste de procesos y registros con el personal, en su propio puesto.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/fotos/capacitacion-personal-hotel.webp" width="1200" height="900" loading="lazy" alt="Consultor de Qualex dictando una charla al personal de un hotel">
+        <figcaption><b>Formación del personal</b>Sesiones de capacitación con el personal operativo y administrativo de hoteles y restaurantes.<span class="ref">Decreto 1072 de 2015, art. 2.2.4.6.11</span></figcaption>
+      </figure>
+    </div>
   </div>
 </section>
 
