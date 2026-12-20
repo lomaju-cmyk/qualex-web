@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Encuesta de satisfacción Distrilan</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Encuesta corta de satisfacción del cliente de Distrilan. Se responde desde el celular y se envía por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#eef3f5);--mute:light-dark(#55606a,#a9b6bd);--pane:light-dark(#e3ecf0,#1b2830);--line:light-dark(#c9d6dc,#2c3d47);--red:#e3120b;--slate:light-dark(#2e6f8e,#7fb6d1);--wa:#128c4a}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Inter,system-ui,sans-serif}
+header{background:var(--slate);color:#fff;padding:22px max(5vw,16px) 26px}
+header .tab{display:inline-block;background:var(--red);color:#fff;font-weight:700;padding:4px 10px;font-size:14px;margin-bottom:12px}
+h1{font:600 clamp(28px,7vw,40px)/1.05 "Source Serif 4",Georgia,serif;margin:0 0 8px}
+header p{margin:0;opacity:.92;font-size:16px}
+main{max-width:640px;margin:0 auto;padding:8px 16px 120px}
+.q{padding:20px 0;border-bottom:1px solid var(--line)}
+.q h2{font-size:17px;margin:0 0 4px;font-weight:600}
+.q small{color:var(--mute);display:block;margin-bottom:10px;font-size:14px}
+.opts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.opts.n11{grid-template-columns:repeat(6,minmax(0,1fr))}
+.opts.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opts.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts label{display:block}
+.opts input{position:absolute;opacity:0;pointer-events:none}
+.opts span{display:flex;align-items:center;justify-content:center;min-height:48px;border:2px solid var(--line);border-radius:10px;font-weight:600;cursor:pointer;background:var(--bg);text-align:center;padding:4px;font-size:16px}
+.opts input:checked+span{background:var(--slate);border-color:var(--slate);color:#fff}
+.opts input:focus-visible+span{outline:3px solid var(--red);outline-offset:2px}
+.scale{display:flex;justify-content:space-between;color:var(--mute);font-size:13px;margin-top:6px}
+textarea{width:100%;min-height:84px;font:16px/1.4 Inter,system-ui,sans-serif;padding:10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+textarea:focus{outline:3px solid var(--slate);outline-offset:1px}
+.consent{display:flex;gap:12px;align-items:flex-start;background:var(--pane);padding:14px;border-radius:10px;margin-top:20px;font-size:15px}
+.consent input{width:24px;height:24px;flex:none;margin-top:2px;accent-color:var(--slate)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px max(16px,env(safe-area-inset-left,0px)) calc(12px + env(safe-area-inset-bottom,0px))}
+.bar div{max-width:640px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.prog{flex:1;height:8px;background:var(--pane);border-radius:4px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--slate);width:0;transition:width .2s}
+button,a.btn{font:700 16px Inter,system-ui,sans-serif;min-height:48px;padding:0 18px;border-radius:10px;border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.send{background:var(--wa);color:#fff}
+.send[aria-disabled=true]{opacity:.45}
+.ghost{background:var(--pane);color:var(--ink)}
+.msg{color:var(--red);font-size:15px;margin:10px 0 0;min-height:1em}
+.done{display:none;padding:28px 0}
+.done.on{display:block}
+.done h2{font:600 28px/1.1 "Source Serif 4",Georgia,serif;margin:0 0 10px}
+pre{white-space:pre-wrap;background:var(--pane);padding:12px;border-radius:10px;font-size:14px;overflow-x:auto}
+footer{color:var(--mute);font-size:13px;margin-top:24px}
+@media (prefers-reduced-motion:reduce){.prog i{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <span class="tab">Distrilan</span>
+  <h1 id="hola">¿Cómo le atendimos?</h1>
+  <p>Doce preguntas, unos dos minutos. Al final sus respuestas se envían por WhatsApp.</p>
+</header>
+<main>
+<form id="f" novalidate>
+  <div id="qs"></div>
+  <div class="q">
+    <h2>¿Qué producto o servicio necesita que hoy no le ofrecemos?</h2>
+    <small>Opcional</small>
+    <textarea id="nec" maxlength="400" placeholder="Escriba aquí"></textarea>
+  </div>
+  <div class="q">
+    <h2>¿Tiene alguna queja o reclamo?</h2>
+    <div class="opts n2" data-k="qj"></div>
+    <textarea id="qjt" maxlength="400" placeholder="Cuéntenos qué pasó" hidden></textarea>
+  </div>
+  <label class="consent"><input type="checkbox" id="aut"><span>Autorizo a Distrilan a tratar mis datos y respuestas para medir y mejorar su servicio, según la Ley 1581 de 2012 y el Decreto 1074 de 2015. Puedo conocer, actualizar, rectificar o suprimir mis datos en cualquier momento.</span></label>
+  <p class="msg" id="msg" role="alert"></p>
+</form>
+<section class="done" id="done">
+  <h2>Gracias por su respuesta</h2>
+  <p>Se abrió WhatsApp con su respuesta lista. Solo falta pulsar <b>Enviar</b> en el chat.</p>
+  <p>Si WhatsApp no se abrió, copie este texto y envíelo a su asesor:</p>
+  <pre id="out"></pre>
+  <button type="button" class="ghost" id="copy">Copiar respuesta</button>
+  <a class="btn send" id="again" href="#">Abrir WhatsApp de nuevo</a>
+</section>
+<footer>Encuesta de satisfacción del cliente · herramienta preparada por Qualex Consultorías</footer>
+</main>
+<div class="bar"><div><div class="prog" aria-hidden="true"><i id="pg"></i></div><button type="button" class="send" id="go" aria-disabled="true">Enviar por WhatsApp</button></div></div>
+<script>
+{
+const P=new URLSearchParams(location.search);
+const cfg={c:P.get('c')||'',n:P.get('n')||'',p:P.get('p')||'',a:P.get('a')||'',w:(P.get('w')||'').replace(/\D/g,'')};
+const S5=['1','2','3','4','5'];
+const Q=[
+ {k:'as',t:'Atención de su asesor comercial',s:'Cordialidad, conocimiento del producto y cumplimiento de las visitas',o:S5},
+ {k:'pe',t:'Facilidad para hacer su pedido',s:'Rapidez de respuesta y claridad en precios y disponibilidad',o:S5},
+ {k:'ent',t:'¿Recibió su último pedido en la fecha acordada?',o:['Sí','Parcial','No'],c:'n3'},
+ {k:'te',t:'Tiempo de entrega',s:'Desde que hizo el pedido hasta que lo recibió',o:S5},
+ {k:'com',t:'¿El pedido llegó completo y en buen estado?',o:['Sí','No'],c:'n2'},
+ {k:'fr',t:'Frescura y conservación de los productos',s:'Llegaron refrigerados, con empaque en buen estado y buena fecha de vencimiento',o:S5},
+ {k:'ca',t:'Calidad de los productos',s:'Sabor, presentación y consistencia',o:S5},
+ {k:'fa',t:'Facturación clara y correcta',s:'Precios, cantidades y datos de la factura',o:S5},
+ {k:'co',t:'Proceso de cobro y medios de pago',s:'Trato, claridad de los saldos y facilidad para pagar',o:S5},
+ {k:'nps',t:'¿Qué tanto recomendaría a Distrilan a un colega o a otra empresa?',s:'0 = nada probable · 10 = totalmente probable',o:['0','1','2','3','4','5','6','7','8','9','10'],c:'n11'}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const opts=(k,o)=>o.map(v=>`<label><input type="radio" name="${k}" id="${k}_${esc(v)}" value="${esc(v)}"><span>${esc(v)}</span></label>`).join('');
+document.getElementById('qs').innerHTML=Q.map(q=>`<div class="q"><h2>${q.t}</h2>${q.s?`<small>${q.s}</small>`:''}<div class="opts ${q.c||''}" data-k="${q.k}">${opts(q.k,q.o)}</div>${q.o===S5?'<div class="scale"><span>1 Muy malo</span><span>5 Excelente</span></div>':''}</div>`).join('');
+document.querySelector('[data-k=qj]').innerHTML=opts('qj',['No','Sí']);
+if(cfg.n)document.getElementById('hola').textContent=`${cfg.n}, ¿cómo le atendimos?`;
+const f=document.getElementById('f'),go=document.getElementById('go'),msg=document.getElementById('msg');
+const val=k=>(f.querySelector(`input[name="${k}"]:checked`)||{}).value||'';
+const req=[...Q.map(q=>q.k),'qj'];
+const state=()=>{const done=req.filter(val).length+(document.getElementById('aut').checked?1:0);document.getElementById('pg').style.width=(done/(req.length+1)*100)+'%';go.setAttribute('aria-disabled',done<req.length+1);document.getElementById('qjt').hidden=val('qj')!=='Sí'};
+f.addEventListener('change',state);
+const fnv=s=>{let h=0x811c9dc5;for(const ch of new TextEncoder().encode(s)){h^=ch;h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,'0')};
+const b64=s=>{let b='';for(const x of new TextEncoder().encode(s))b+=String.fromCharCode(x);return btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const pad=n=>String(n).padStart(2,'0');
+const now=()=>{const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`};
+let link='',text='';
+go.addEventListener('click',()=>{
+  const miss=req.filter(k=>!val(k));
+  if(miss.length){msg.textContent='Falta responder '+miss.length+(miss.length>1?' preguntas.':' pregunta.');f.querySelector(`[data-k="${miss[0]}"]`).scrollIntoView({block:'center'});return}
+  if(!document.getElementById('aut').checked){msg.textContent='Para enviar, marque la autorización de tratamiento de datos.';return}
+  msg.textContent='';
+  const r={v:1,c:cfg.c,p:cfg.p,a:cfg.a,t:now(),nec:document.getElementById('nec').value.trim(),qj:val('qj'),qjt:val('qj')==='Sí'?document.getElementById('qjt').value.trim():'',aut:1};
+  Q.forEach(q=>r[q.k]=q.o===S5||q.k==='nps'?Number(val(q.k)):val(q.k));
+  const js=JSON.stringify(r);
+  text=['*Encuesta de satisfacción Distrilan*',cfg.n?`Cliente: ${cfg.n}`:'',cfg.p?`Pedido: ${cfg.p}`:'',
+    ...Q.map(q=>`${q.t.replace(/^¿|\?$/g,'')}: ${r[q.k]}${q.o===S5?'/5':q.k==='nps'?'/10':''}`),
+    r.nec?`Necesidad: ${r.nec}`:'',`Queja o reclamo: ${r.qj}${r.qjt?' – '+r.qjt:''}`,'Autorizo tratamiento de datos: Sí',
+    '',`#DIS1:${b64(js)}.${fnv(js)}`].filter((x,i,a)=>x!==''||i===a.length-2).join('\n');
+  link=(cfg.w?`https://wa.me/${cfg.w}`:'https://wa.me/')+'?text='+encodeURIComponent(text);
+  document.getElementById('out').textContent=text;
+  document.getElementById('again').href=link;
+  f.hidden=true;document.querySelector('.bar').hidden=true;document.getElementById('done').classList.add('on');
+  location.href=link;
+});
+document.getElementById('copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(text);e.target.textContent='Copiada'}catch{e.target.textContent='Seleccione y copie el texto'}});
+state();
+}
+</script>
+</body>
+</html>
