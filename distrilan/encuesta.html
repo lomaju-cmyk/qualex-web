@@ -60,20 +60,72 @@ button,a.btn{font:700 16px Inter,system-ui,sans-serif;min-height:48px;padding:0 
 pre{white-space:pre-wrap;background:var(--pane);padding:12px;border-radius:10px;font-size:14px;overflow-x:auto}
 footer{color:var(--mute);font-size:13px;margin-top:24px}
 @media (prefers-reduced-motion:reduce){.prog i{transition:none}}
+.intro{background:var(--pane);border-radius:12px;padding:16px;margin:18px 0 6px;font-size:16px}
+.intro h2{font:600 22px/1.15 "Source Serif 4",Georgia,serif;margin:0 0 8px}
+.intro h3{font-size:15px;margin:14px 0 4px;text-transform:uppercase;letter-spacing:.04em;color:var(--slate)}
+.intro p{margin:0 0 6px}
+.intro ol{margin:4px 0 0;padding-left:22px}
+.intro li{margin:3px 0}
+.sec{font:600 22px/1.15 "Source Serif 4",Georgia,serif;margin:30px 0 0;padding-top:14px;border-top:3px solid var(--ink)}
+.sec+.lead{color:var(--mute);margin:4px 0 0;font-size:15px}
+.num{display:block;color:var(--slate);font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-bottom:2px}
+.fld{display:grid;gap:4px;margin:12px 0 0;font-size:15px;font-weight:600}
+.fld small{font-weight:400;color:var(--mute);font-size:13px}
+.fld input,.fld select{width:100%;font:16px Inter,system-ui,sans-serif;min-height:48px;padding:8px 10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-weight:400}
+.fld input:focus,.fld select:focus,select:focus,input[type=number]:focus{outline:3px solid var(--slate);outline-offset:1px}
+.who{background:var(--pane);border-radius:10px;padding:14px;margin-top:12px}
+.who b{display:block;font-size:18px}
+.who .note{color:var(--mute);font-size:14px}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:15px}
+.chk input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--slate)}
+.req{color:var(--red)}
+.q:has(+.sec){border-bottom:0}
 </style>
 </head>
 <body>
 <header>
   <img class="logo" src="logo-distrilan.jpg" width="454" height="196" alt="Distrilan, Distribuidora de Alimentos de Nariño S.A.S">
-  <h1 id="hola">¿Cómo le atendimos?</h1>
-  <p>Trece preguntas, unos dos minutos. Al final sus respuestas se envían por WhatsApp.</p>
+  <h1 id="hola">Encuesta de satisfacción del cliente</h1>
+  <p>Trece preguntas, unos tres minutos. Sus respuestas llegan a Distrilan por WhatsApp.</p>
 </header>
 <main>
+<section class="intro" aria-labelledby="introT">
+  <h2 id="introT">Su opinión nos ayuda a servirle mejor</h2>
+  <h3>Objetivo</h3>
+  <p>Conocer qué tan satisfecho está con Distrilan y qué necesita, para corregir lo que falla y mejorar la atención, la entrega y los productos.</p>
+  <h3>Alcance</h3>
+  <p>Las preguntas se refieren a su experiencia del último mes y a su último pedido: la atención del asesor, el pedido, la entrega, la frescura y calidad de los productos, las devoluciones, la factura y el cobro.</p>
+  <h3>Cómo responder</h3>
+  <ol>
+    <li><b>Sus datos.</b> La primera vez escriba los datos de su negocio; las siguientes veces solo lo elige de la lista.</li>
+    <li><b>Califique.</b> Toque una opción en cada pregunta. En la escala de 1 a 5, 1 es muy malo y 5 es excelente.</li>
+    <li><b>Autorice y envíe.</b> Marque la autorización de datos y pulse <b>Enviar por WhatsApp</b>.</li>
+    <li><b>Confirme en WhatsApp.</b> Se abre el chat con sus respuestas escritas: solo pulse <b>Enviar</b>.</li>
+  </ol>
+  <p style="margin-top:10px">No le pedimos contraseñas ni datos bancarios. Responda con sinceridad: lo que nos cuente se usa solo para mejorar el servicio.</p>
+</section>
 <form id="f" novalidate>
+  <h2 class="sec">1. Sus datos</h2>
+  <p class="lead">Para saber a quién responder y en qué ruta mejorar.</p>
+  <div id="idKnown" class="who" hidden></div>
+  <div id="idSaved" hidden>
+    <label class="fld">Elija su negocio<small>Estos negocios ya respondieron desde este celular.</small><select id="savedSel"></select></label>
+  </div>
+  <div id="idNew" hidden>
+    <label class="fld"><span>Nombre del negocio o razón social <span class="req" aria-hidden="true">*</span></span><input id="nRz" aria-required="true" maxlength="80" autocomplete="organization"></label>
+    <label class="fld"><span>NIT o cédula <span class="req" aria-hidden="true">*</span></span><small>Sin puntos. Con él lo encontramos en nuestra base de clientes.</small><input id="nNit" aria-required="true" maxlength="20" inputmode="numeric"></label>
+    <label class="fld"><span>Su nombre <span class="req" aria-hidden="true">*</span></span><input id="nNom" aria-required="true" maxlength="60" autocomplete="name"></label>
+    <label class="fld">Cargo<small>Por ejemplo: propietario, administrador, compras.</small><input id="nCar" maxlength="40"></label>
+    <label class="fld"><span>Celular con WhatsApp <span class="req" aria-hidden="true">*</span></span><input id="nCel" aria-required="true" maxlength="15" inputmode="tel" autocomplete="tel"></label>
+    <label class="fld"><span>Ciudad o municipio <span class="req" aria-hidden="true">*</span></span><input id="nCiu" aria-required="true" maxlength="40" autocomplete="address-level2"></label>
+    <label class="fld">Dirección del negocio<input id="nDir" maxlength="80" autocomplete="street-address"></label>
+    <label class="fld">Nombre de su asesor de Distrilan<small>Si lo conoce.</small><input id="nAse" maxlength="40"></label>
+    <label class="chk"><input type="checkbox" id="rec" checked><span>Recordar estos datos en este celular para la próxima encuesta. Se guardan solo en este teléfono.</span></label>
+  </div>
   <div id="qs"></div>
-  <div class="q">
+  <div class="q" id="qDv">
     <h2>¿Tuvo que devolver algún producto o le llegó alguno en mal estado?</h2>
-    <small>Vencido, sin refrigeración, con empaque roto, equivocado o con mal olor, color o sabor</small>
+    <small>Cuéntenos si algún producto llegó vencido o próximo a vencer, sin refrigeración, con el empaque roto o inflado, equivocado o con mal olor, color o sabor. Si responde Sí, indique cuál.</small>
     <div class="opts n2" data-k="dv"></div>
     <div id="devBox" hidden>
       <div id="devRows"></div>
@@ -81,16 +133,18 @@ footer{color:var(--mute);font-size:13px;margin-top:24px}
       <p class="tip">Al enviar la encuesta, adjunte <b>en el mismo chat de WhatsApp</b> las fotos del producto, del lote y de la fecha de vencimiento, y del empaque si está dañado.</p>
     </div>
   </div>
-  <div class="q">
+  <div class="q" id="qNec">
     <h2>¿Qué producto o servicio necesita que hoy no le ofrecemos?</h2>
-    <small>Opcional</small>
+    <small>Opcional. Por ejemplo: otra presentación, otro producto, otro horario de entrega u otro medio de pago.</small>
     <textarea id="nec" maxlength="400" placeholder="Escriba aquí"></textarea>
   </div>
-  <div class="q">
+  <div class="q" id="qQj">
     <h2>¿Tiene alguna queja o reclamo?</h2>
+    <small>Si responde Sí, cuéntenos qué pasó, cuándo y con qué pedido. Le contactaremos para darle respuesta.</small>
     <div class="opts n2" data-k="qj"></div>
     <textarea id="qjt" maxlength="400" placeholder="Cuéntenos qué pasó" hidden></textarea>
   </div>
+  <h2 class="sec">7. Autorización y envío</h2>
   <label class="consent"><input type="checkbox" id="aut"><span>Autorizo a Distrilan a tratar mis datos y respuestas para medir y mejorar su servicio, según la Ley 1581 de 2012 y el Decreto 1074 de 2015. Puedo conocer, actualizar, rectificar o suprimir mis datos en cualquier momento.</span></label>
   <p class="msg" id="msg" role="alert"></p>
 </form>
@@ -108,67 +162,116 @@ footer{color:var(--mute);font-size:13px;margin-top:24px}
 <div class="bar"><div><div class="prog" aria-hidden="true"><i id="pg"></i></div><button type="button" class="send" id="go" aria-disabled="true">Enviar por WhatsApp</button></div></div>
 <script>
 {
+const $=id=>document.getElementById(id);
 const P=new URLSearchParams(location.search);
-const cfg={c:P.get('c')||'',n:P.get('n')||'',p:P.get('p')||'',a:P.get('a')||'',w:(P.get('w')||'').replace(/\D/g,'')};
+const cfg={c:P.get('c')||'',n:P.get('n')||'',r:P.get('r')||'',p:P.get('p')||'',a:P.get('a')||'',w:(P.get('w')||'').replace(/\D/g,'')};
 const S5=['1','2','3','4','5'];
 const Q=[
- {k:'as',t:'Atención de su asesor comercial',s:'Cordialidad, conocimiento del producto y cumplimiento de las visitas',o:S5},
- {k:'pe',t:'Facilidad para hacer su pedido',s:'Rapidez de respuesta y claridad en precios y disponibilidad',o:S5},
- {k:'ent',t:'¿Recibió su último pedido en la fecha acordada?',o:['Sí','Parcial','No'],c:'n3'},
- {k:'te',t:'Tiempo de entrega',s:'Desde que hizo el pedido hasta que lo recibió',o:S5},
- {k:'com',t:'¿El pedido llegó completo y en buen estado?',o:['Sí','No'],c:'n2'},
- {k:'fr',t:'Frescura y conservación de los productos',s:'Llegaron refrigerados, con empaque en buen estado y buena fecha de vencimiento',o:S5},
- {k:'ca',t:'Calidad de los productos',s:'Sabor, presentación y consistencia',o:S5},
- {k:'fa',t:'Facturación clara y correcta',s:'Precios, cantidades y datos de la factura',o:S5},
- {k:'co',t:'Proceso de cobro y medios de pago',s:'Trato, claridad de los saldos y facilidad para pagar',o:S5},
- {k:'nps',t:'¿Qué tanto recomendaría a Distrilan a un colega o a otra empresa?',s:'0 = nada probable · 10 = totalmente probable',o:['0','1','2','3','4','5','6','7','8','9','10'],c:'n11'}
+ {sec:'2. Atención y pedido',lead:'Cómo le atendió su asesor y qué tan fácil fue pedir.',k:'as',t:'Atención de su asesor comercial',s:'Piense en la cordialidad, en si conoce los productos y en si cumple los días de visita.',o:S5},
+ {k:'pe',t:'Facilidad para hacer su pedido',s:'¿Le respondieron rápido y le dieron claros los precios y lo que había disponible?',o:S5},
+ {sec:'3. Entrega',lead:'Sobre su último pedido.',k:'ent',t:'¿Recibió su último pedido en la fecha acordada?',s:'Parcial: llegó una parte a tiempo y otra después.',o:['Sí','Parcial','No'],c:'n3'},
+ {k:'te',t:'Tiempo de entrega',s:'El tiempo que pasó desde que hizo el pedido hasta que lo recibió.',o:S5},
+ {k:'com',t:'¿El pedido llegó completo y en buen estado?',s:'Con todas las unidades que pidió y sin empaques dañados.',o:['Sí','No'],c:'n2'},
+ {sec:'4. Productos',lead:'Frescura, calidad y devoluciones.',k:'fr',t:'Frescura y conservación de los productos',s:'¿Llegaron fríos, con el empaque en buen estado y con una fecha de vencimiento suficiente para venderlos?',o:S5},
+ {k:'ca',t:'Calidad de los productos',s:'Sabor, olor, color, presentación y consistencia.',o:S5},
+ {sec:'5. Factura y cobro',lead:'Cómo le facturamos y le cobramos.',k:'fa',t:'Facturación clara y correcta',s:'¿La factura llegó con los precios, las cantidades y sus datos correctos?',o:S5},
+ {k:'co',t:'Proceso de cobro y medios de pago',s:'El trato al cobrarle, la claridad de su saldo y la facilidad para pagar.',o:S5},
+ {sec:'6. Su opinión general',lead:'Recomendación, necesidades y reclamos.',k:'nps',t:'¿Qué tanto recomendaría a Distrilan a un colega o a otro negocio?',s:'0 es nada probable y 10 es totalmente probable.',o:['0','1','2','3','4','5','6','7','8','9','10'],c:'n11'}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const opts=(k,o)=>o.map(v=>`<label><input type="radio" name="${k}" id="${k}_${esc(v)}" value="${esc(v)}"><span>${esc(v)}</span></label>`).join('');
-document.getElementById('qs').innerHTML=Q.map(q=>`<div class="q"><h2>${q.t}</h2>${q.s?`<small>${q.s}</small>`:''}<div class="opts ${q.c||''}" data-k="${q.k}">${opts(q.k,q.o)}</div>${q.o===S5?'<div class="scale"><span>1 Muy malo</span><span>5 Excelente</span></div>':''}</div>`).join('');
+$('qs').innerHTML=Q.map(q=>`${q.sec?`<h2 class="sec">${q.sec}</h2><p class="lead">${q.lead}</p>`:''}<div class="q" id="q_${q.k}"><h2>${q.t}</h2><small>${q.s}</small><div class="opts ${q.c||''}" data-k="${q.k}">${opts(q.k,q.o)}</div>${q.o===S5?'<div class="scale"><span>1 Muy malo</span><span>5 Excelente</span></div>':''}</div>`).join('');
+// devoluciones va con los productos; necesidad y queja con la opinión general
+$('q_ca').after($('qDv'));$('q_nps').after($('qNec'));$('qNec').after($('qQj'));
+const allQ=[...document.querySelectorAll('#f .q')];
+allQ.forEach((q,i)=>q.querySelector('h2').insertAdjacentHTML('afterbegin',`<span class="num">Pregunta ${i+1} de ${allQ.length}</span>`));
 document.querySelector('[data-k=qj]').innerHTML=opts('qj',['No','Sí']);
 document.querySelector('[data-k=dv]').innerHTML=opts('dv',['No','Sí']);
 const CAT=['Leche','Costilla ahumada (kilo)','Jamón (libra)','Jamón (media libra)','Tocineta (libra)','Tocineta (media libra)','Salchicha manguera','Queso parmesano','Queso campesino','Torta de queso','Otro'];
 const CAU=['Producto vencido o próximo a vencer','Temperatura fuera de rango (cadena de frío)','Empaque roto, inflado o dañado','Avería en el transporte','Producto equivocado','Sobrante o no pedido','Calidad: olor, color, sabor o textura','Rotulado o fecha ilegible','Otra'];
 let nDev=0;
 const sel=(id,o)=>`<select id="${id}"><option value="">Elija…</option>${o.map(x=>`<option>${esc(x)}</option>`).join('')}</select>`;
-const addRow=()=>{if(nDev>=3)return;const i=nDev++;const d=document.createElement('div');d.className='drow';d.innerHTML=`<label>Producto ${i+1}${sel('dp'+i,CAT)}</label><div class="two"><label>Causa${sel('dc'+i,CAU)}</label><label>Cantidad<input type="number" id="dq${i}" min="1" step="any" inputmode="decimal" value="1"></label></div><label>Qué encontró (opcional)<textarea id="dd${i}" maxlength="200" style="min-height:60px"></textarea></label>`;document.getElementById('devRows').appendChild(d);document.getElementById('addDev').hidden=nDev>=3};
-document.getElementById('addDev').addEventListener('click',addRow);addRow();
-const devs=()=>{const L=[];for(let i=0;i<nDev;i++){const pr=document.getElementById('dp'+i).value,ca=document.getElementById('dc'+i).value;if(pr||ca)L.push({pr,ca,q:Number(document.getElementById('dq'+i).value)||1,d:document.getElementById('dd'+i).value.trim()})}return L};
-if(cfg.n)document.getElementById('hola').textContent=`${cfg.n}, ¿cómo le atendimos?`;
-const f=document.getElementById('f'),go=document.getElementById('go'),msg=document.getElementById('msg');
+const addRow=()=>{if(nDev>=3)return;const i=nDev++;const d=document.createElement('div');d.className='drow';d.innerHTML=`<label>Producto ${i+1}${sel('dp'+i,CAT)}</label><div class="two"><label>Causa${sel('dc'+i,CAU)}</label><label>Cantidad<input type="number" id="dq${i}" min="1" step="any" inputmode="decimal" value="1"></label></div><label>Qué encontró (opcional)<textarea id="dd${i}" maxlength="200" style="min-height:60px"></textarea></label>`;$('devRows').appendChild(d);$('addDev').hidden=nDev>=3};
+$('addDev').addEventListener('click',addRow);addRow();
+const devs=()=>{const L=[];for(let i=0;i<nDev;i++){const pr=$('dp'+i).value,ca=$('dc'+i).value;if(pr||ca)L.push({pr,ca,q:Number($('dq'+i).value)||1,d:$('dd'+i).value.trim()})}return L};
+
+/* ---- Identificación del cliente ---- */
+const KEY='distrilan_clientes';
+const load=()=>{try{const L=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(L)?L.filter(x=>x&&x.rz):[]}catch{return []}};
+const store=L=>{try{localStorage.setItem(KEY,JSON.stringify(L.slice(0,8)))}catch{}};
+const digits=s=>String(s||'').replace(/\D/g,'');
+let saved=load(),who=null; // who: perfil elegido o conocido
+const NEW='__nuevo';
+function drawId(){
+  if(cfg.c){
+    who={c:cfg.c,rz:cfg.r,nom:cfg.n};
+    $('idKnown').hidden=false;$('idSaved').hidden=true;$('idNew').hidden=true;
+    $('idKnown').innerHTML=`<span class="note">Esta encuesta es para</span><b>${esc(cfg.r||cfg.n)}</b>${cfg.r&&cfg.n?`<span>Responde: ${esc(cfg.n)}</span>`:''}${cfg.a?`<br><span>Asesor: ${esc(cfg.a)}</span>`:''}<p style="margin:8px 0 0;font-size:14px">Ya está registrado en nuestra base de clientes; no necesita escribir sus datos. Si algo cambió, cuéntelo en la pregunta de necesidades.</p>`;
+    return;
+  }
+  $('idKnown').hidden=true;
+  if(saved.length){
+    $('idSaved').hidden=false;
+    const v=$('savedSel').value;
+    $('savedSel').innerHTML=`<option value="">Elija…</option>${saved.map((x,i)=>`<option value="${i}">${esc(x.rz)}${x.nom?' · '+esc(x.nom):''}</option>`).join('')}<option value="${NEW}">Otro negocio o cliente nuevo</option>`;
+    $('savedSel').value=v;
+    const sv=$('savedSel').value;
+    who=sv!==''&&sv!==NEW?saved[+sv]:null;
+    $('idNew').hidden=sv!==NEW;
+  }else{$('idSaved').hidden=true;$('idNew').hidden=false;who=null}
+}
+$('savedSel').addEventListener('change',()=>{drawId();state()});
+const NF=['nRz','nNit','nNom','nCel','nCiu'];
+const newData=()=>({rz:$('nRz').value.trim(),nit:$('nNit').value.trim(),nom:$('nNom').value.trim(),car:$('nCar').value.trim(),cel:$('nCel').value.trim(),ciu:$('nCiu').value.trim(),dir:$('nDir').value.trim(),ase:$('nAse').value.trim()});
+const idOk=()=>{if(who)return '';if(!$('idSaved').hidden&&$('savedSel').value==='')return 'Elija su negocio en la lista.';const d=newData();
+  if(!d.rz||!d.nom||!d.ciu)return 'Complete los datos de su negocio marcados con *.';
+  if(digits(d.nit).length<5)return 'Escriba el NIT o la cédula, sin puntos.';
+  if(digits(d.cel).length<7)return 'Escriba un celular válido.';return ''};
+drawId();
+if(cfg.n)$('hola').textContent=`${cfg.n}, ¿cómo le atendimos?`;
+
+const f=$('f'),go=$('go'),msg=$('msg');
 const val=k=>(f.querySelector(`input[name="${k}"]:checked`)||{}).value||'';
 const req=[...Q.map(q=>q.k),'dv','qj'];
-const state=()=>{const done=req.filter(val).length+(document.getElementById('aut').checked?1:0);document.getElementById('pg').style.width=(done/(req.length+1)*100)+'%';go.setAttribute('aria-disabled',done<req.length+1);document.getElementById('qjt').hidden=val('qj')!=='Sí';document.getElementById('devBox').hidden=val('dv')!=='Sí'};
-f.addEventListener('change',state);
+const state=()=>{const done=req.filter(val).length+($('aut').checked?1:0)+(idOk()?0:1);const tot=req.length+2;$('pg').style.width=(done/tot*100)+'%';go.setAttribute('aria-disabled',done<tot);$('qjt').hidden=val('qj')!=='Sí';$('devBox').hidden=val('dv')!=='Sí'};
+f.addEventListener('change',state);f.addEventListener('input',e=>{if(NF.includes(e.target.id))state()});
 const fnv=s=>{let h=0x811c9dc5;for(const ch of new TextEncoder().encode(s)){h^=ch;h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,'0')};
 const b64=s=>{let b='';for(const x of new TextEncoder().encode(s))b+=String.fromCharCode(x);return btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
 const pad=n=>String(n).padStart(2,'0');
 const now=()=>{const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`};
 let link='',text='';
 go.addEventListener('click',()=>{
+  const bad=idOk();
+  if(bad){msg.textContent=bad;($('idSaved').hidden||$('savedSel').value===NEW?$(NF.find(id=>!$(id).value.trim())||'nNit'):$('savedSel')).focus();return}
   const miss=req.filter(k=>!val(k));
   if(miss.length){msg.textContent='Falta responder '+miss.length+(miss.length>1?' preguntas.':' pregunta.');f.querySelector(`[data-k="${miss[0]}"]`).scrollIntoView({block:'center'});return}
   const D=val('dv')==='Sí'?devs():[];
-  if(val('dv')==='Sí'&&(!D.length||D.some(x=>!x.pr||!x.ca))){msg.textContent='Indique el producto y la causa de la devolución.';document.getElementById('devBox').scrollIntoView({block:'center'});return}
-  if(!document.getElementById('aut').checked){msg.textContent='Para enviar, marque la autorización de tratamiento de datos.';return}
+  if(val('dv')==='Sí'&&(!D.length||D.some(x=>!x.pr||!x.ca))){msg.textContent='Indique el producto y la causa de la devolución.';$('devBox').scrollIntoView({block:'center'});return}
+  if(!$('aut').checked){msg.textContent='Para enviar, marque la autorización de tratamiento de datos.';return}
   msg.textContent='';
-  const r={v:1,c:cfg.c,p:cfg.p,a:cfg.a,t:now(),nec:document.getElementById('nec').value.trim(),qj:val('qj'),qjt:val('qj')==='Sí'?document.getElementById('qjt').value.trim():'',dv:val('dv'),dev:D,aut:1};
+  const nu=who?(who.c?null:who):newData();
+  const r={v:2,c:who?.c||'',p:cfg.p,a:cfg.a||nu?.ase||'',t:now(),nec:$('nec').value.trim(),qj:val('qj'),qjt:val('qj')==='Sí'?$('qjt').value.trim():'',dv:val('dv'),dev:D,aut:1};
+  if(nu)r.nu={rz:nu.rz,nit:nu.nit,nom:nu.nom,car:nu.car||'',cel:nu.cel,ciu:nu.ciu,dir:nu.dir||'',ase:nu.ase||''};
   Q.forEach(q=>r[q.k]=q.o===S5||q.k==='nps'?Number(val(q.k)):val(q.k));
+  // recordar en este celular
+  if(cfg.c){const L=saved.filter(x=>x.c!==cfg.c);L.unshift({c:cfg.c,rz:cfg.r||cfg.n,nom:cfg.n});store(L)}
+  else if(!who&&$('rec').checked){const d=newData();const L=saved.filter(x=>digits(x.nit)!==digits(d.nit));L.unshift(d);store(L)}
+  else if(who){const L=saved.filter(x=>x!==who);L.unshift(who);store(L)}
   const js=JSON.stringify(r);
-  text=['*Encuesta de satisfacción Distrilan*',cfg.n?`Cliente: ${cfg.n}`:'',cfg.p?`Pedido: ${cfg.p}`:'',
+  const cliente=who?.rz||nu?.rz||cfg.n;
+  text=['*Encuesta de satisfacción Distrilan*',`Cliente: ${cliente}`,nu?`NIT o cédula: ${nu.nit}`:'',nu?.nom||cfg.n?`Responde: ${nu?.nom||cfg.n}`:'',nu&&!who?'Cliente nuevo: registrar en la base de clientes':'',cfg.p?`Pedido: ${cfg.p}`:'',
     ...Q.map(q=>`${q.t.replace(/^¿|\?$/g,'')}: ${r[q.k]}${q.o===S5?'/5':q.k==='nps'?'/10':''}`),
     `Devolución o producto en mal estado: ${r.dv}`,...D.map(x=>`- ${x.pr} x${x.q}: ${x.ca}${x.d?' – '+x.d:''}`),D.length?'Fotos: las adjunto en este chat':'',
     r.nec?`Necesidad: ${r.nec}`:'',`Queja o reclamo: ${r.qj}${r.qjt?' – '+r.qjt:''}`,'Autorizo tratamiento de datos: Sí',
     '',`#DIS1:${b64(js)}.${fnv(js)}`].filter((x,i,a)=>x!==''||i===a.length-2).join('\n');
   link=(cfg.w?`https://wa.me/${cfg.w}`:'https://wa.me/')+'?text='+encodeURIComponent(text);
-  document.getElementById('out').textContent=text;
-  document.getElementById('again').href=link;
-  document.getElementById('fotoTip').hidden=!D.length;
-  f.hidden=true;document.querySelector('.bar').hidden=true;document.getElementById('done').classList.add('on');
+  $('out').textContent=text;
+  $('again').href=link;
+  $('fotoTip').hidden=!D.length;
+  f.hidden=true;document.querySelector('.intro').hidden=true;document.querySelector('.bar').hidden=true;$('done').classList.add('on');window.scrollTo(0,0);
   location.href=link;
 });
-document.getElementById('copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(text);e.target.textContent='Copiada'}catch{e.target.textContent='Seleccione y copie el texto'}});
+$('copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(text);e.target.textContent='Copiada'}catch{e.target.textContent='Seleccione y copie el texto'}});
 state();
 }
 </script>
