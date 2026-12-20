@@ -2,10 +2,10 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Encuesta de satisfacción Dustrilan</title>
+<title>Encuesta de satisfacción Distrilan</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta name="description" content="Encuesta corta de satisfacción del cliente de Dustrilan. Se responde desde el celular y se envía por WhatsApp.">
+<meta name="description" content="Encuesta corta de satisfacción del cliente de Distrilan. Se responde desde el celular y se envía por WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
 <style>
@@ -54,7 +54,7 @@ footer{color:var(--mute);font-size:13px;margin-top:24px}
 </head>
 <body>
 <header>
-  <span class="tab">Dustrilan</span>
+  <span class="tab">Distrilan</span>
   <h1 id="hola">¿Cómo le atendimos?</h1>
   <p>Diez preguntas, unos dos minutos. Al final sus respuestas se envían por WhatsApp.</p>
 </header>
@@ -71,7 +71,7 @@ footer{color:var(--mute);font-size:13px;margin-top:24px}
     <div class="opts n2" data-k="qj"></div>
     <textarea id="qjt" maxlength="400" placeholder="Cuéntenos qué pasó" hidden></textarea>
   </div>
-  <label class="consent"><input type="checkbox" id="aut"><span>Autorizo a Dustrilan a tratar mis datos y respuestas para medir y mejorar su servicio, según la Ley 1581 de 2012 y el Decreto 1074 de 2015. Puedo conocer, actualizar, rectificar o suprimir mis datos en cualquier momento.</span></label>
+  <label class="consent"><input type="checkbox" id="aut"><span>Autorizo a Distrilan a tratar mis datos y respuestas para medir y mejorar su servicio, según la Ley 1581 de 2012 y el Decreto 1074 de 2015. Puedo conocer, actualizar, rectificar o suprimir mis datos en cualquier momento.</span></label>
   <p class="msg" id="msg" role="alert"></p>
 </form>
 <section class="done" id="done">
@@ -99,7 +99,7 @@ const Q=[
  {k:'ca',t:'Calidad de los productos',o:S5},
  {k:'fa',t:'Facturación clara y correcta',s:'Precios, cantidades y datos de la factura',o:S5},
  {k:'co',t:'Proceso de cobro y medios de pago',s:'Trato, claridad de los saldos y facilidad para pagar',o:S5},
- {k:'nps',t:'¿Qué tanto recomendaría a Dustrilan a un colega o a otra empresa?',s:'0 = nada probable · 10 = totalmente probable',o:['0','1','2','3','4','5','6','7','8','9','10'],c:'n11'}
+ {k:'nps',t:'¿Qué tanto recomendaría a Distrilan a un colega o a otra empresa?',s:'0 = nada probable · 10 = totalmente probable',o:['0','1','2','3','4','5','6','7','8','9','10'],c:'n11'}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const opts=(k,o)=>o.map(v=>`<label><input type="radio" name="${k}" id="${k}_${esc(v)}" value="${esc(v)}"><span>${esc(v)}</span></label>`).join('');
@@ -124,10 +124,10 @@ go.addEventListener('click',()=>{
   const r={v:1,c:cfg.c,p:cfg.p,a:cfg.a,t:now(),nec:document.getElementById('nec').value.trim(),qj:val('qj'),qjt:val('qj')==='Sí'?document.getElementById('qjt').value.trim():'',aut:1};
   Q.forEach(q=>r[q.k]=q.o===S5||q.k==='nps'?Number(val(q.k)):val(q.k));
   const js=JSON.stringify(r);
-  text=['*Encuesta de satisfacción Dustrilan*',cfg.n?`Cliente: ${cfg.n}`:'',cfg.p?`Pedido: ${cfg.p}`:'',
+  text=['*Encuesta de satisfacción Distrilan*',cfg.n?`Cliente: ${cfg.n}`:'',cfg.p?`Pedido: ${cfg.p}`:'',
     ...Q.map(q=>`${q.t.replace(/^¿|\?$/g,'')}: ${r[q.k]}${q.o===S5?'/5':q.k==='nps'?'/10':''}`),
     r.nec?`Necesidad: ${r.nec}`:'',`Queja o reclamo: ${r.qj}${r.qjt?' – '+r.qjt:''}`,'Autorizo tratamiento de datos: Sí',
-    '',`#DUS1:${b64(js)}.${fnv(js)}`].filter((x,i,a)=>x!==''||i===a.length-2).join('\n');
+    '',`#DIS1:${b64(js)}.${fnv(js)}`].filter((x,i,a)=>x!==''||i===a.length-2).join('\n');
   link=(cfg.w?`https://wa.me/${cfg.w}`:'https://wa.me/')+'?text='+encodeURIComponent(text);
   document.getElementById('out').textContent=text;
   document.getElementById('again').href=link;
