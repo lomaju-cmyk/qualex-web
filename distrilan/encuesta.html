@@ -134,7 +134,7 @@ footer{color:var(--mute);font-size:13px;margin-top:24px}
     <label class="fld">Dirección del negocio<input id="nDir" maxlength="80" autocomplete="street-address"></label>
     <label class="chk"><input type="checkbox" id="rec" checked><span>Recordar estos datos en este celular para la próxima encuesta. Se guardan solo en este teléfono.</span></label>
   </div>
-  <label class="fld" id="aseBox"><span>Su asesor comercial de Distrilan <span class="req" aria-hidden="true">*</span></span><small>Elija a la persona que le visita o le toma los pedidos. Si no lo sabe, elija «No lo sé».</small><select id="nAse" aria-required="true"></select></label>
+  <label class="fld" id="aseBox"><span>Su asesor comercial de Distrilan <span class="req" aria-hidden="true">*</span></span><small>Elija a la persona que le visita o le toma los pedidos. Si su asesor no aparece, elija «Asesor nuevo» y escriba su nombre. Si no lo sabe, elija «No lo sé».</small><select id="nAse" aria-required="true"></select><input id="nAseNew" maxlength="40" placeholder="Nombre y apellido del asesor" aria-label="Nombre del asesor nuevo" autocomplete="off" hidden></label>
   <div id="qs"></div>
   <div class="q" id="qDv">
     <h2>¿Tuvo que devolver algún producto o le llegó alguno en mal estado?</h2>
@@ -207,8 +207,12 @@ document.querySelector('[data-k=dv]').innerHTML=opts('dv',['No','Sí']);
 const CAT=['Leche','Costilla ahumada (kilo)','Jamón (libra)','Jamón (media libra)','Tocineta (libra)','Tocineta (media libra)','Salchicha manguera','Queso parmesano','Queso campesino','Torta de queso','Otro'];
 const CAU=['Producto vencido o próximo a vencer','Temperatura fuera de rango (cadena de frío)','Empaque roto, inflado o dañado','Avería en el transporte','Producto equivocado','Sobrante o no pedido','Calidad: olor, color, sabor o textura','Rotulado o fecha ilegible','Otra'];
 const ASES=['Jesús Gelpud','Alex Teran','Nares Tupaz','Carlos Rojas','Juan Pablo Daza','Diego Bolaños','Germán Bolaños'];
-const NOSE='No lo sé';
-$('nAse').innerHTML=`<option value="">Elija…</option>${ASES.map(x=>`<option>${esc(x)}</option>`).join('')}<option>${NOSE}</option>`;
+const NOSE='No lo sé',ANEW='__nuevo_asesor';
+$('nAse').innerHTML=`<option value="">Elija…</option>${ASES.map(x=>`<option>${esc(x)}</option>`).join('')}<option value="${ANEW}">Asesor nuevo (escribir su nombre)</option><option>${NOSE}</option>`;
+const aseNew=()=>$('nAse').value===ANEW;
+const aseVal=()=>cfg.a||(aseNew()?$('nAseNew').value.trim().replace(/\s+/g,' '):$('nAse').value===NOSE?'':$('nAse').value);
+const setAse=v=>{if(!v){$('nAse').value='';}else if([...ASES,NOSE].includes(v)){$('nAse').value=v}else{$('nAse').value=ANEW;$('nAseNew').value=v}$('nAseNew').hidden=!aseNew()};
+$('nAse').addEventListener('change',()=>{$('nAseNew').hidden=!aseNew();if(aseNew())$('nAseNew').focus()});
 const MAXF=3;
 const FOT=[[],[],[]]; // fotos comprimidas por producto: {blob,url}
 let nDev=0;
@@ -274,11 +278,11 @@ function drawId(){
     $('idNew').hidden=sv!==NEW;
   }else{$('idSaved').hidden=true;$('idNew').hidden=false;who=null}
 }
-$('savedSel').addEventListener('change',()=>{drawId();if(who?.ase&&!$('nAse').value)$('nAse').value=[...ASES,NOSE].includes(who.ase)?who.ase:'';state()});
+$('savedSel').addEventListener('change',()=>{drawId();if(who?.ase&&!$('nAse').value)setAse(who.ase);state()});
 $('aseBox').hidden=!!cfg.a;
-const aseOk=()=>cfg.a||$('nAse').value?'':'Elija su asesor comercial en la lista.';
+const aseOk=()=>cfg.a?'':!$('nAse').value?'Elija su asesor comercial en la lista.':aseNew()&&aseVal().length<3?'Escriba el nombre del asesor nuevo.':'';
 const NF=['nRz','nNit','nNom','nCel','nCiu'];
-const newData=()=>({rz:$('nRz').value.trim(),nit:$('nNit').value.trim(),nom:$('nNom').value.trim(),car:$('nCar').value.trim(),cel:$('nCel').value.trim(),ciu:$('nCiu').value.trim(),dir:$('nDir').value.trim(),ase:$('nAse').value});
+const newData=()=>({rz:$('nRz').value.trim(),nit:$('nNit').value.trim(),nom:$('nNom').value.trim(),car:$('nCar').value.trim(),cel:$('nCel').value.trim(),ciu:$('nCiu').value.trim(),dir:$('nDir').value.trim(),ase:aseVal()});
 const idOk=()=>{if(who)return '';if(!$('idSaved').hidden&&$('savedSel').value==='')return 'Elija su negocio en la lista.';const d=newData();
   if(!d.rz||!d.nom||!d.ciu)return 'Complete los datos de su negocio marcados con *.';
   if(digits(d.nit).length<5)return 'Escriba el NIT o la cédula, sin puntos.';
@@ -290,14 +294,14 @@ const f=$('f'),go=$('go'),msg=$('msg');
 const val=k=>(f.querySelector(`input[name="${k}"]:checked`)||{}).value||'';
 const req=[...Q.map(q=>q.k),'dv','qj'];
 const state=()=>{const done=req.filter(val).length+($('aut').checked?1:0)+(idOk()?0:1)+(aseOk()?0:1);const tot=req.length+3;$('pg').style.width=(done/tot*100)+'%';go.setAttribute('aria-disabled',done<tot);$('qjt').hidden=val('qj')!=='Sí';$('devBox').hidden=val('dv')!=='Sí'};
-f.addEventListener('change',state);f.addEventListener('input',e=>{if(NF.includes(e.target.id))state()});
+f.addEventListener('change',state);f.addEventListener('input',e=>{if(NF.includes(e.target.id)||e.target.id==='nAseNew')state()});
 const fnv=s=>{let h=0x811c9dc5;for(const ch of new TextEncoder().encode(s)){h^=ch;h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,'0')};
 const b64=s=>{let b='';for(const x of new TextEncoder().encode(s))b+=String.fromCharCode(x);return btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
 let link='',text='',share=[];
 go.addEventListener('click',()=>{
   const bad=idOk();
   if(bad){msg.textContent=bad;($('idSaved').hidden||$('savedSel').value===NEW?$(NF.find(id=>!$(id).value.trim())||'nNit'):$('savedSel')).focus();return}
-  if(aseOk()){msg.textContent=aseOk();$('nAse').focus();return}
+  if(aseOk()){msg.textContent=aseOk();(aseNew()?$('nAseNew'):$('nAse')).focus();return}
   const miss=req.filter(k=>!val(k));
   if(miss.length){msg.textContent='Falta responder '+miss.length+(miss.length>1?' preguntas.':' pregunta.');f.querySelector(`[data-k="${miss[0]}"]`).scrollIntoView({block:'center'});return}
   const D=val('dv')==='Sí'?devs():[];
@@ -305,8 +309,8 @@ go.addEventListener('click',()=>{
   if(!$('aut').checked){msg.textContent='Para enviar, marque la autorización de tratamiento de datos.';return}
   msg.textContent='';
   const nu=who?(who.c?null:who):newData();
-  const ase=cfg.a||($('nAse').value===NOSE?'':$('nAse').value);
-  const r={v:2,c:who?.c||'',p:cfg.p,a:ase,t:now(),nec:$('nec').value.trim(),qj:val('qj'),qjt:val('qj')==='Sí'?$('qjt').value.trim():'',dv:val('dv'),dev:D.map(({i,...x})=>x),aut:1};
+  const ase=aseVal(),aseN=!cfg.a&&aseNew();
+  const r={v:2,c:who?.c||'',p:cfg.p,a:ase,t:now(),nec:$('nec').value.trim(),qj:val('qj'),qjt:val('qj')==='Sí'?$('qjt').value.trim():'',dv:val('dv'),dev:D.map(({i,...x})=>x),aut:1};if(aseN)r.an=1;
   if(nu)r.nu={rz:nu.rz,nit:nu.nit,nom:nu.nom,car:nu.car||'',cel:nu.cel,ciu:nu.ciu,dir:nu.dir||'',ase:ase};
   Q.forEach(q=>r[q.k]=q.o===S5||q.k==='nps'?Number(val(q.k)):val(q.k));
   // recordar en este celular
@@ -316,7 +320,7 @@ go.addEventListener('click',()=>{
   const js=JSON.stringify(r);
   const cliente=who?.rz||nu?.rz||cfg.r||cfg.n;
   const nF=D.reduce((a,x)=>a+x.f,0);
-  text=['*Encuesta de satisfacción Distrilan*',`Cliente: ${cliente}`,nu?`NIT o cédula: ${nu.nit}`:'',nu?.nom||cfg.n?`Responde: ${nu?.nom||cfg.n}`:'',nu&&!who?'Cliente nuevo: registrar en la base de clientes':'',ase?`Asesor: ${ase}`:'',cfg.p?`Pedido: ${cfg.p}`:'',
+  text=['*Encuesta de satisfacción Distrilan*',`Cliente: ${cliente}`,nu?`NIT o cédula: ${nu.nit}`:'',nu?.nom||cfg.n?`Responde: ${nu?.nom||cfg.n}`:'',nu&&!who?'Cliente nuevo: registrar en la base de clientes':'',ase?`Asesor: ${ase}${aseN?' (asesor nuevo: agregar al listado)':''}`:'',cfg.p?`Pedido: ${cfg.p}`:'',
     ...Q.map(q=>`${q.t.replace(/^¿|\?$/g,'')}: ${r[q.k]}${q.o===S5?'/5':q.k==='nps'?'/10':''}`),
     `Devolución o producto en mal estado: ${r.dv}`,...D.map(x=>`- ${x.pr} x${x.q}: ${x.ca}${x.d?' – '+x.d:''}${x.f?` (${x.f} foto${x.f>1?'s':''})`:''}`),nF?`Fotos: ${nF}, las envío a continuación en este chat`:D.length?'Fotos: las adjunto en este chat si puedo':'',
     r.nec?`Necesidad: ${r.nec}`:'',`Queja o reclamo: ${r.qj}${r.qjt?' – '+r.qjt:''}`,'Autorizo tratamiento de datos: Sí',
