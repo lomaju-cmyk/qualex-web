@@ -40,6 +40,19 @@ select,input[type=number]{width:100%;font:16px Inter,system-ui,sans-serif;min-he
 .drow{display:grid;gap:8px;padding:14px;background:var(--pane);border-radius:10px;margin:12px 0}
 .drow label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
 .drow .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,7em);gap:8px}
+.fbtn{display:flex;flex-wrap:wrap;gap:8px}
+.fbtn label{position:relative;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:10px;background:var(--bg);border:1px solid var(--line);color:var(--ink);font:600 15px Inter,system-ui,sans-serif;cursor:pointer}
+.fbtn label:focus-within{outline:2px solid var(--slate);outline-offset:2px}
+.fbtn input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px}
+.thumbs figure{margin:0;display:grid;gap:4px;width:88px}
+.thumbs img{width:88px;height:88px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.thumbs button{min-height:32px;padding:0 8px;font-size:13px;background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.fnote{font-size:13px;color:var(--mute);margin:0}
+.steps{display:grid;gap:12px;margin:16px 0}
+.step{background:var(--pane);border-radius:10px;padding:14px;display:grid;gap:8px}
+.step b{font-size:17px}
+.step .send,.step .ghost{width:100%}
 .tip{background:var(--pane);border-left:4px solid var(--wa);padding:10px 12px;font-size:15px;border-radius:0 8px 8px 0}
 textarea{width:100%;min-height:84px;font:16px/1.4 Inter,system-ui,sans-serif;padding:10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
 textarea:focus{outline:3px solid var(--slate);outline-offset:1px}
@@ -119,9 +132,9 @@ footer{color:var(--mute);font-size:13px;margin-top:24px}
     <label class="fld"><span>Celular con WhatsApp <span class="req" aria-hidden="true">*</span></span><input id="nCel" aria-required="true" maxlength="15" inputmode="tel" autocomplete="tel"></label>
     <label class="fld"><span>Ciudad o municipio <span class="req" aria-hidden="true">*</span></span><input id="nCiu" aria-required="true" maxlength="40" autocomplete="address-level2"></label>
     <label class="fld">Dirección del negocio<input id="nDir" maxlength="80" autocomplete="street-address"></label>
-    <label class="fld">Nombre de su asesor de Distrilan<small>Si lo conoce.</small><input id="nAse" maxlength="40"></label>
     <label class="chk"><input type="checkbox" id="rec" checked><span>Recordar estos datos en este celular para la próxima encuesta. Se guardan solo en este teléfono.</span></label>
   </div>
+  <label class="fld" id="aseBox"><span>Su asesor comercial de Distrilan <span class="req" aria-hidden="true">*</span></span><small>Elija a la persona que le visita o le toma los pedidos. Si no lo sabe, elija «No lo sé».</small><select id="nAse" aria-required="true"></select></label>
   <div id="qs"></div>
   <div class="q" id="qDv">
     <h2>¿Tuvo que devolver algún producto o le llegó alguno en mal estado?</h2>
@@ -130,7 +143,7 @@ footer{color:var(--mute);font-size:13px;margin-top:24px}
     <div id="devBox" hidden>
       <div id="devRows"></div>
       <button type="button" class="ghost" id="addDev">Agregar otro producto</button>
-      <p class="tip">Al enviar la encuesta, adjunte <b>en el mismo chat de WhatsApp</b> las fotos del producto, del lote y de la fecha de vencimiento, y del empaque si está dañado.</p>
+      <p class="tip">Tome hasta 3 fotos por producto: el producto, el lote y la fecha de vencimiento, y el empaque si está dañado. Al terminar, la encuesta le ayuda a enviarlas por WhatsApp. Fotografíe solo el producto: evite que aparezcan personas o documentos.</p>
     </div>
   </div>
   <div class="q" id="qNec">
@@ -150,8 +163,12 @@ footer{color:var(--mute);font-size:13px;margin-top:24px}
 </form>
 <section class="done" id="done">
   <h2>Gracias por su respuesta</h2>
-  <p>Se abrió WhatsApp con su respuesta lista. Solo falta pulsar <b>Enviar</b> en el chat.</p>
-  <p class="tip" id="fotoTip" hidden>Reportó una devolución: después de enviar el mensaje, adjunte en ese mismo chat las fotos del producto, del lote y de la fecha de vencimiento.</p>
+  <p id="doneTxt">Se abrió WhatsApp con su respuesta lista. Solo falta pulsar <b>Enviar</b> en el chat.</p>
+  <div class="steps" id="steps" hidden>
+    <div class="step"><b>Paso 1. Envíe su respuesta</b><span>Se abre WhatsApp con el mensaje listo. Pulse <b>Enviar</b> y vuelva a esta página.</span><a class="btn send" id="st1" target="_blank" rel="noopener" href="#">Enviar respuesta por WhatsApp</a></div>
+    <div class="step"><b>Paso 2. Envíe las fotos (<span id="nFot">0</span>)</b><span id="st2Txt">Pulse el botón, elija <b>WhatsApp</b> y luego el chat de Distrilan donde envió la respuesta.</span><button type="button" class="send" id="st2">Enviar las fotos por WhatsApp</button><div class="thumbs" id="dlFot" hidden></div></div>
+  </div>
+  <p class="tip" id="fotoTip" hidden>Reportó una devolución sin fotos: si puede, adjunte en ese mismo chat las fotos del producto, del lote y de la fecha de vencimiento.</p>
   <p>Si WhatsApp no se abrió, copie este texto y envíelo a su asesor:</p>
   <pre id="out"></pre>
   <button type="button" class="ghost" id="copy">Copiar respuesta</button>
@@ -189,11 +206,48 @@ document.querySelector('[data-k=qj]').innerHTML=opts('qj',['No','Sí']);
 document.querySelector('[data-k=dv]').innerHTML=opts('dv',['No','Sí']);
 const CAT=['Leche','Costilla ahumada (kilo)','Jamón (libra)','Jamón (media libra)','Tocineta (libra)','Tocineta (media libra)','Salchicha manguera','Queso parmesano','Queso campesino','Torta de queso','Otro'];
 const CAU=['Producto vencido o próximo a vencer','Temperatura fuera de rango (cadena de frío)','Empaque roto, inflado o dañado','Avería en el transporte','Producto equivocado','Sobrante o no pedido','Calidad: olor, color, sabor o textura','Rotulado o fecha ilegible','Otra'];
+const ASES=['Jesús Gelpud','Robert Terán','Joseph Maigual','Carlos Tupaz','Carlos Rojas','Leidy Bolaños'];
+const NOSE='No lo sé';
+$('nAse').innerHTML=`<option value="">Elija…</option>${ASES.map(x=>`<option>${esc(x)}</option>`).join('')}<option>${NOSE}</option>`;
+const MAXF=3;
+const FOT=[[],[],[]]; // fotos comprimidas por producto: {blob,url}
 let nDev=0;
 const sel=(id,o)=>`<select id="${id}"><option value="">Elija…</option>${o.map(x=>`<option>${esc(x)}</option>`).join('')}</select>`;
-const addRow=()=>{if(nDev>=3)return;const i=nDev++;const d=document.createElement('div');d.className='drow';d.innerHTML=`<label>Producto ${i+1}${sel('dp'+i,CAT)}</label><div class="two"><label>Causa${sel('dc'+i,CAU)}</label><label>Cantidad<input type="number" id="dq${i}" min="1" step="any" inputmode="decimal" value="1"></label></div><label>Qué encontró (opcional)<textarea id="dd${i}" maxlength="200" style="min-height:60px"></textarea></label>`;$('devRows').appendChild(d);$('addDev').hidden=nDev>=3};
+const addRow=()=>{if(nDev>=3)return;const i=nDev++;const d=document.createElement('div');d.className='drow';d.innerHTML=`<label>Producto ${i+1}${sel('dp'+i,CAT)}</label><div class="two"><label>Causa${sel('dc'+i,CAU)}</label><label>Cantidad<input type="number" id="dq${i}" min="1" step="any" inputmode="decimal" value="1"></label></div><label>Qué encontró (opcional)<textarea id="dd${i}" maxlength="200" style="min-height:60px"></textarea></label><span style="font-size:14px;color:var(--mute)">Fotos del producto (hasta ${MAXF})</span><div class="fbtn" id="fb${i}"><label>📷 Tomar foto<input type="file" accept="image/*" capture="environment" data-f="${i}" aria-label="Tomar foto del producto ${i+1}"></label><label>🖼️ Elegir de la galería<input type="file" accept="image/*" multiple data-f="${i}" aria-label="Elegir fotos del producto ${i+1} de la galería"></label></div><div class="thumbs" id="th${i}"></div><p class="fnote" id="fn${i}" aria-live="polite"></p>`;$('devRows').appendChild(d);$('addDev').hidden=nDev>=3};
+const pad=n=>String(n).padStart(2,'0');
+const now=()=>{const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`};
+const cliName=()=>who?.rz||cfg.r||$('nRz').value.trim()||cfg.n||'Cliente';
+async function shrink(file,i){
+  const bm=await createImageBitmap(file);
+  const k=Math.min(1,1600/Math.max(bm.width,bm.height));
+  const c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);
+  const g=c.getContext('2d');g.drawImage(bm,0,0,c.width,c.height);bm.close?.();
+  const pr=$('dp'+i).value||'Producto '+(i+1);
+  const t=`Distrilan · Devolución · ${cliName()} · ${pr} · ${now()}`;
+  const fs=Math.max(14,Math.round(c.width/45));g.font=`600 ${fs}px Inter,system-ui,sans-serif`;
+  const h=fs*1.8;g.fillStyle='rgba(0,0,0,.55)';g.fillRect(0,c.height-h,c.width,h);
+  g.fillStyle='#fff';g.textBaseline='middle';g.fillText(t,fs*.6,c.height-h/2,c.width-fs*1.2);
+  return await new Promise((ok,ko)=>c.toBlob(b=>b?ok(b):ko(new Error('foto')),'image/jpeg',.82));
+}
+const drawF=i=>{
+  $('th'+i).innerHTML=FOT[i].map((x,j)=>`<figure><img src="${x.url}" alt="Foto ${j+1} del producto ${i+1}"><button type="button" data-del="${i}:${j}">Quitar</button></figure>`).join('');
+  $('fb'+i).hidden=FOT[i].length>=MAXF;
+};
+$('devRows').addEventListener('change',async e=>{
+  const inp=e.target.closest('input[type=file]');if(!inp)return;e.stopPropagation();
+  const i=+inp.dataset.f,files=[...inp.files].filter(x=>/^image\//.test(x.type)||!x.type);inp.value='';
+  const room=MAXF-FOT[i].length;if(!files.length)return;
+  $('fn'+i).textContent='Preparando foto…';let fail=0;
+  for(const file of files.slice(0,room)){try{const blob=await shrink(file,i);FOT[i].push({blob,url:URL.createObjectURL(blob)})}catch{fail++}}
+  drawF(i);
+  $('fn'+i).textContent=(files.length>room?`Se agregaron ${room} de ${files.length}: el máximo es ${MAXF} fotos por producto. `:'')+(fail?'No se pudo leer una foto; intente tomarla de nuevo.':'');
+});
+$('devRows').addEventListener('click',e=>{
+  const b=e.target.closest('[data-del]');if(!b)return;
+  const [i,j]=b.dataset.del.split(':').map(Number);URL.revokeObjectURL(FOT[i][j].url);FOT[i].splice(j,1);drawF(i);$('fn'+i).textContent='';
+});
 $('addDev').addEventListener('click',addRow);addRow();
-const devs=()=>{const L=[];for(let i=0;i<nDev;i++){const pr=$('dp'+i).value,ca=$('dc'+i).value;if(pr||ca)L.push({pr,ca,q:Number($('dq'+i).value)||1,d:$('dd'+i).value.trim()})}return L};
+const devs=()=>{const L=[];for(let i=0;i<nDev;i++){const pr=$('dp'+i).value,ca=$('dc'+i).value;if(pr||ca)L.push({pr,ca,q:Number($('dq'+i).value)||1,d:$('dd'+i).value.trim(),f:FOT[i].length,i})}return L};
 
 /* ---- Identificación del cliente ---- */
 const KEY='distrilan_clientes';
@@ -220,9 +274,11 @@ function drawId(){
     $('idNew').hidden=sv!==NEW;
   }else{$('idSaved').hidden=true;$('idNew').hidden=false;who=null}
 }
-$('savedSel').addEventListener('change',()=>{drawId();state()});
+$('savedSel').addEventListener('change',()=>{drawId();if(who?.ase&&!$('nAse').value)$('nAse').value=[...ASES,NOSE].includes(who.ase)?who.ase:'';state()});
+$('aseBox').hidden=!!cfg.a;
+const aseOk=()=>cfg.a||$('nAse').value?'':'Elija su asesor comercial en la lista.';
 const NF=['nRz','nNit','nNom','nCel','nCiu'];
-const newData=()=>({rz:$('nRz').value.trim(),nit:$('nNit').value.trim(),nom:$('nNom').value.trim(),car:$('nCar').value.trim(),cel:$('nCel').value.trim(),ciu:$('nCiu').value.trim(),dir:$('nDir').value.trim(),ase:$('nAse').value.trim()});
+const newData=()=>({rz:$('nRz').value.trim(),nit:$('nNit').value.trim(),nom:$('nNom').value.trim(),car:$('nCar').value.trim(),cel:$('nCel').value.trim(),ciu:$('nCiu').value.trim(),dir:$('nDir').value.trim(),ase:$('nAse').value});
 const idOk=()=>{if(who)return '';if(!$('idSaved').hidden&&$('savedSel').value==='')return 'Elija su negocio en la lista.';const d=newData();
   if(!d.rz||!d.nom||!d.ciu)return 'Complete los datos de su negocio marcados con *.';
   if(digits(d.nit).length<5)return 'Escriba el NIT o la cédula, sin puntos.';
@@ -233,16 +289,15 @@ if(cfg.n)$('hola').textContent=`${cfg.n}, ¿cómo le atendimos?`;
 const f=$('f'),go=$('go'),msg=$('msg');
 const val=k=>(f.querySelector(`input[name="${k}"]:checked`)||{}).value||'';
 const req=[...Q.map(q=>q.k),'dv','qj'];
-const state=()=>{const done=req.filter(val).length+($('aut').checked?1:0)+(idOk()?0:1);const tot=req.length+2;$('pg').style.width=(done/tot*100)+'%';go.setAttribute('aria-disabled',done<tot);$('qjt').hidden=val('qj')!=='Sí';$('devBox').hidden=val('dv')!=='Sí'};
+const state=()=>{const done=req.filter(val).length+($('aut').checked?1:0)+(idOk()?0:1)+(aseOk()?0:1);const tot=req.length+3;$('pg').style.width=(done/tot*100)+'%';go.setAttribute('aria-disabled',done<tot);$('qjt').hidden=val('qj')!=='Sí';$('devBox').hidden=val('dv')!=='Sí'};
 f.addEventListener('change',state);f.addEventListener('input',e=>{if(NF.includes(e.target.id))state()});
 const fnv=s=>{let h=0x811c9dc5;for(const ch of new TextEncoder().encode(s)){h^=ch;h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,'0')};
 const b64=s=>{let b='';for(const x of new TextEncoder().encode(s))b+=String.fromCharCode(x);return btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
-const pad=n=>String(n).padStart(2,'0');
-const now=()=>{const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`};
-let link='',text='';
+let link='',text='',share=[];
 go.addEventListener('click',()=>{
   const bad=idOk();
   if(bad){msg.textContent=bad;($('idSaved').hidden||$('savedSel').value===NEW?$(NF.find(id=>!$(id).value.trim())||'nNit'):$('savedSel')).focus();return}
+  if(aseOk()){msg.textContent=aseOk();$('nAse').focus();return}
   const miss=req.filter(k=>!val(k));
   if(miss.length){msg.textContent='Falta responder '+miss.length+(miss.length>1?' preguntas.':' pregunta.');f.querySelector(`[data-k="${miss[0]}"]`).scrollIntoView({block:'center'});return}
   const D=val('dv')==='Sí'?devs():[];
@@ -250,26 +305,46 @@ go.addEventListener('click',()=>{
   if(!$('aut').checked){msg.textContent='Para enviar, marque la autorización de tratamiento de datos.';return}
   msg.textContent='';
   const nu=who?(who.c?null:who):newData();
-  const r={v:2,c:who?.c||'',p:cfg.p,a:cfg.a||nu?.ase||'',t:now(),nec:$('nec').value.trim(),qj:val('qj'),qjt:val('qj')==='Sí'?$('qjt').value.trim():'',dv:val('dv'),dev:D,aut:1};
-  if(nu)r.nu={rz:nu.rz,nit:nu.nit,nom:nu.nom,car:nu.car||'',cel:nu.cel,ciu:nu.ciu,dir:nu.dir||'',ase:nu.ase||''};
+  const ase=cfg.a||($('nAse').value===NOSE?'':$('nAse').value);
+  const r={v:2,c:who?.c||'',p:cfg.p,a:ase,t:now(),nec:$('nec').value.trim(),qj:val('qj'),qjt:val('qj')==='Sí'?$('qjt').value.trim():'',dv:val('dv'),dev:D.map(({i,...x})=>x),aut:1};
+  if(nu)r.nu={rz:nu.rz,nit:nu.nit,nom:nu.nom,car:nu.car||'',cel:nu.cel,ciu:nu.ciu,dir:nu.dir||'',ase:ase};
   Q.forEach(q=>r[q.k]=q.o===S5||q.k==='nps'?Number(val(q.k)):val(q.k));
   // recordar en este celular
   if(cfg.c){const L=saved.filter(x=>x.c!==cfg.c);L.unshift({c:cfg.c,rz:cfg.r||cfg.n,nom:cfg.n});store(L)}
-  else if(!who&&$('rec').checked){const d=newData();const L=saved.filter(x=>digits(x.nit)!==digits(d.nit));L.unshift(d);store(L)}
-  else if(who){const L=saved.filter(x=>x!==who);L.unshift(who);store(L)}
+  else if(!who&&$('rec').checked){const d={...newData(),ase};const L=saved.filter(x=>digits(x.nit)!==digits(d.nit));L.unshift(d);store(L)}
+  else if(who){if(ase)who.ase=ase;const L=saved.filter(x=>x!==who);L.unshift(who);store(L)}
   const js=JSON.stringify(r);
-  const cliente=who?.rz||nu?.rz||cfg.n;
-  text=['*Encuesta de satisfacción Distrilan*',`Cliente: ${cliente}`,nu?`NIT o cédula: ${nu.nit}`:'',nu?.nom||cfg.n?`Responde: ${nu?.nom||cfg.n}`:'',nu&&!who?'Cliente nuevo: registrar en la base de clientes':'',cfg.p?`Pedido: ${cfg.p}`:'',
+  const cliente=who?.rz||nu?.rz||cfg.r||cfg.n;
+  const nF=D.reduce((a,x)=>a+x.f,0);
+  text=['*Encuesta de satisfacción Distrilan*',`Cliente: ${cliente}`,nu?`NIT o cédula: ${nu.nit}`:'',nu?.nom||cfg.n?`Responde: ${nu?.nom||cfg.n}`:'',nu&&!who?'Cliente nuevo: registrar en la base de clientes':'',ase?`Asesor: ${ase}`:'',cfg.p?`Pedido: ${cfg.p}`:'',
     ...Q.map(q=>`${q.t.replace(/^¿|\?$/g,'')}: ${r[q.k]}${q.o===S5?'/5':q.k==='nps'?'/10':''}`),
-    `Devolución o producto en mal estado: ${r.dv}`,...D.map(x=>`- ${x.pr} x${x.q}: ${x.ca}${x.d?' – '+x.d:''}`),D.length?'Fotos: las adjunto en este chat':'',
+    `Devolución o producto en mal estado: ${r.dv}`,...D.map(x=>`- ${x.pr} x${x.q}: ${x.ca}${x.d?' – '+x.d:''}${x.f?` (${x.f} foto${x.f>1?'s':''})`:''}`),nF?`Fotos: ${nF}, las envío a continuación en este chat`:D.length?'Fotos: las adjunto en este chat si puedo':'',
     r.nec?`Necesidad: ${r.nec}`:'',`Queja o reclamo: ${r.qj}${r.qjt?' – '+r.qjt:''}`,'Autorizo tratamiento de datos: Sí',
     '',`#DIS1:${b64(js)}.${fnv(js)}`].filter((x,i,a)=>x!==''||i===a.length-2).join('\n');
   link=(cfg.w?`https://wa.me/${cfg.w}`:'https://wa.me/')+'?text='+encodeURIComponent(text);
   $('out').textContent=text;
   $('again').href=link;
-  $('fotoTip').hidden=!D.length;
+  const ref=fnv(js);
+  share=D.flatMap(x=>FOT[x.i].map((ph,j)=>new File([ph.blob],`distrilan-devolucion-${ref}-${x.i+1}-${j+1}.jpg`,{type:'image/jpeg'})));
+  $('fotoTip').hidden=!D.length||nF>0;
   f.hidden=true;document.querySelector('.intro').hidden=true;document.querySelector('.bar').hidden=true;$('done').classList.add('on');window.scrollTo(0,0);
+  if(nF){
+    $('doneTxt').innerHTML='Su respuesta está lista. Siga estos dos pasos para enviarla con las fotos.';
+    $('steps').hidden=false;$('st1').href=link;$('nFot').textContent=nF;
+    const can=!!(navigator.canShare&&navigator.canShare({files:share}));
+    if(!can){
+      $('st2').hidden=true;
+      $('st2Txt').innerHTML='Este navegador no permite enviarlas directamente. Pulse cada foto para guardarla y luego adjúntela en el chat de WhatsApp con el clip 📎.';
+      $('dlFot').hidden=false;
+      $('dlFot').innerHTML=share.map((fl,j)=>`<figure><a href="${URL.createObjectURL(fl)}" download="${fl.name}"><img src="${URL.createObjectURL(fl)}" alt="Guardar foto ${j+1}"></a></figure>`).join('');
+    }
+    return;
+  }
   location.href=link;
+});
+$('st2').addEventListener('click',async()=>{
+  try{await navigator.share({files:share,title:'Fotos de la devolución',text:`Fotos de la devolución · ${cliName()} · Ref ${share[0]?.name.split('-')[2]||''}`});$('st2').textContent='Fotos compartidas ✓';}
+  catch(e){if(e?.name!=='AbortError'){$('st2Txt').textContent='No se pudieron compartir. Adjúntelas desde la galería en el chat de WhatsApp con el clip 📎.'}}
 });
 $('copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(text);e.target.textContent='Copiada'}catch{e.target.textContent='Seleccione y copie el texto'}});
 state();
