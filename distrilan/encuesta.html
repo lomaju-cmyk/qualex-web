@@ -31,6 +31,11 @@ main{max-width:640px;margin:0 auto;padding:8px 16px 120px}
 .opts input:checked+span{background:var(--slate);border-color:var(--slate);color:#fff}
 .opts input:focus-visible+span{outline:3px solid var(--red);outline-offset:2px}
 .scale{display:flex;justify-content:space-between;color:var(--mute);font-size:13px;margin-top:6px}
+select,input[type=number]{width:100%;font:16px Inter,system-ui,sans-serif;min-height:48px;padding:8px 10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.drow{display:grid;gap:8px;padding:14px;background:var(--pane);border-radius:10px;margin:12px 0}
+.drow label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.drow .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,7em);gap:8px}
+.tip{background:var(--pane);border-left:4px solid var(--wa);padding:10px 12px;font-size:15px;border-radius:0 8px 8px 0}
 textarea{width:100%;min-height:84px;font:16px/1.4 Inter,system-ui,sans-serif;padding:10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
 textarea:focus{outline:3px solid var(--slate);outline-offset:1px}
 .consent{display:flex;gap:12px;align-items:flex-start;background:var(--pane);padding:14px;border-radius:10px;margin-top:20px;font-size:15px}
@@ -56,11 +61,21 @@ footer{color:var(--mute);font-size:13px;margin-top:24px}
 <header>
   <span class="tab">Distrilan</span>
   <h1 id="hola">¿Cómo le atendimos?</h1>
-  <p>Doce preguntas, unos dos minutos. Al final sus respuestas se envían por WhatsApp.</p>
+  <p>Trece preguntas, unos dos minutos. Al final sus respuestas se envían por WhatsApp.</p>
 </header>
 <main>
 <form id="f" novalidate>
   <div id="qs"></div>
+  <div class="q">
+    <h2>¿Tuvo que devolver algún producto o le llegó alguno en mal estado?</h2>
+    <small>Vencido, sin refrigeración, con empaque roto, equivocado o con mal olor, color o sabor</small>
+    <div class="opts n2" data-k="dv"></div>
+    <div id="devBox" hidden>
+      <div id="devRows"></div>
+      <button type="button" class="ghost" id="addDev">Agregar otro producto</button>
+      <p class="tip">Al enviar la encuesta, adjunte <b>en el mismo chat de WhatsApp</b> las fotos del producto, del lote y de la fecha de vencimiento, y del empaque si está dañado.</p>
+    </div>
+  </div>
   <div class="q">
     <h2>¿Qué producto o servicio necesita que hoy no le ofrecemos?</h2>
     <small>Opcional</small>
@@ -77,6 +92,7 @@ footer{color:var(--mute);font-size:13px;margin-top:24px}
 <section class="done" id="done">
   <h2>Gracias por su respuesta</h2>
   <p>Se abrió WhatsApp con su respuesta lista. Solo falta pulsar <b>Enviar</b> en el chat.</p>
+  <p class="tip" id="fotoTip" hidden>Reportó una devolución: después de enviar el mensaje, adjunte en ese mismo chat las fotos del producto, del lote y de la fecha de vencimiento.</p>
   <p>Si WhatsApp no se abrió, copie este texto y envíelo a su asesor:</p>
   <pre id="out"></pre>
   <button type="button" class="ghost" id="copy">Copiar respuesta</button>
@@ -106,11 +122,19 @@ const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const opts=(k,o)=>o.map(v=>`<label><input type="radio" name="${k}" id="${k}_${esc(v)}" value="${esc(v)}"><span>${esc(v)}</span></label>`).join('');
 document.getElementById('qs').innerHTML=Q.map(q=>`<div class="q"><h2>${q.t}</h2>${q.s?`<small>${q.s}</small>`:''}<div class="opts ${q.c||''}" data-k="${q.k}">${opts(q.k,q.o)}</div>${q.o===S5?'<div class="scale"><span>1 Muy malo</span><span>5 Excelente</span></div>':''}</div>`).join('');
 document.querySelector('[data-k=qj]').innerHTML=opts('qj',['No','Sí']);
+document.querySelector('[data-k=dv]').innerHTML=opts('dv',['No','Sí']);
+const CAT=['Leche','Costilla ahumada (kilo)','Jamón (libra)','Jamón (media libra)','Tocineta (libra)','Tocineta (media libra)','Salchicha manguera','Queso parmesano','Queso campesino','Torta de queso','Otro'];
+const CAU=['Producto vencido o próximo a vencer','Temperatura fuera de rango (cadena de frío)','Empaque roto, inflado o dañado','Avería en el transporte','Producto equivocado','Sobrante o no pedido','Calidad: olor, color, sabor o textura','Rotulado o fecha ilegible','Otra'];
+let nDev=0;
+const sel=(id,o)=>`<select id="${id}"><option value="">Elija…</option>${o.map(x=>`<option>${esc(x)}</option>`).join('')}</select>`;
+const addRow=()=>{if(nDev>=3)return;const i=nDev++;const d=document.createElement('div');d.className='drow';d.innerHTML=`<label>Producto ${i+1}${sel('dp'+i,CAT)}</label><div class="two"><label>Causa${sel('dc'+i,CAU)}</label><label>Cantidad<input type="number" id="dq${i}" min="1" step="any" inputmode="decimal" value="1"></label></div><label>Qué encontró (opcional)<textarea id="dd${i}" maxlength="200" style="min-height:60px"></textarea></label>`;document.getElementById('devRows').appendChild(d);document.getElementById('addDev').hidden=nDev>=3};
+document.getElementById('addDev').addEventListener('click',addRow);addRow();
+const devs=()=>{const L=[];for(let i=0;i<nDev;i++){const pr=document.getElementById('dp'+i).value,ca=document.getElementById('dc'+i).value;if(pr||ca)L.push({pr,ca,q:Number(document.getElementById('dq'+i).value)||1,d:document.getElementById('dd'+i).value.trim()})}return L};
 if(cfg.n)document.getElementById('hola').textContent=`${cfg.n}, ¿cómo le atendimos?`;
 const f=document.getElementById('f'),go=document.getElementById('go'),msg=document.getElementById('msg');
 const val=k=>(f.querySelector(`input[name="${k}"]:checked`)||{}).value||'';
-const req=[...Q.map(q=>q.k),'qj'];
-const state=()=>{const done=req.filter(val).length+(document.getElementById('aut').checked?1:0);document.getElementById('pg').style.width=(done/(req.length+1)*100)+'%';go.setAttribute('aria-disabled',done<req.length+1);document.getElementById('qjt').hidden=val('qj')!=='Sí'};
+const req=[...Q.map(q=>q.k),'dv','qj'];
+const state=()=>{const done=req.filter(val).length+(document.getElementById('aut').checked?1:0);document.getElementById('pg').style.width=(done/(req.length+1)*100)+'%';go.setAttribute('aria-disabled',done<req.length+1);document.getElementById('qjt').hidden=val('qj')!=='Sí';document.getElementById('devBox').hidden=val('dv')!=='Sí'};
 f.addEventListener('change',state);
 const fnv=s=>{let h=0x811c9dc5;for(const ch of new TextEncoder().encode(s)){h^=ch;h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,'0')};
 const b64=s=>{let b='';for(const x of new TextEncoder().encode(s))b+=String.fromCharCode(x);return btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
@@ -120,18 +144,22 @@ let link='',text='';
 go.addEventListener('click',()=>{
   const miss=req.filter(k=>!val(k));
   if(miss.length){msg.textContent='Falta responder '+miss.length+(miss.length>1?' preguntas.':' pregunta.');f.querySelector(`[data-k="${miss[0]}"]`).scrollIntoView({block:'center'});return}
+  const D=val('dv')==='Sí'?devs():[];
+  if(val('dv')==='Sí'&&(!D.length||D.some(x=>!x.pr||!x.ca))){msg.textContent='Indique el producto y la causa de la devolución.';document.getElementById('devBox').scrollIntoView({block:'center'});return}
   if(!document.getElementById('aut').checked){msg.textContent='Para enviar, marque la autorización de tratamiento de datos.';return}
   msg.textContent='';
-  const r={v:1,c:cfg.c,p:cfg.p,a:cfg.a,t:now(),nec:document.getElementById('nec').value.trim(),qj:val('qj'),qjt:val('qj')==='Sí'?document.getElementById('qjt').value.trim():'',aut:1};
+  const r={v:1,c:cfg.c,p:cfg.p,a:cfg.a,t:now(),nec:document.getElementById('nec').value.trim(),qj:val('qj'),qjt:val('qj')==='Sí'?document.getElementById('qjt').value.trim():'',dv:val('dv'),dev:D,aut:1};
   Q.forEach(q=>r[q.k]=q.o===S5||q.k==='nps'?Number(val(q.k)):val(q.k));
   const js=JSON.stringify(r);
   text=['*Encuesta de satisfacción Distrilan*',cfg.n?`Cliente: ${cfg.n}`:'',cfg.p?`Pedido: ${cfg.p}`:'',
     ...Q.map(q=>`${q.t.replace(/^¿|\?$/g,'')}: ${r[q.k]}${q.o===S5?'/5':q.k==='nps'?'/10':''}`),
+    `Devolución o producto en mal estado: ${r.dv}`,...D.map(x=>`- ${x.pr} x${x.q}: ${x.ca}${x.d?' – '+x.d:''}`),D.length?'Fotos: las adjunto en este chat':'',
     r.nec?`Necesidad: ${r.nec}`:'',`Queja o reclamo: ${r.qj}${r.qjt?' – '+r.qjt:''}`,'Autorizo tratamiento de datos: Sí',
     '',`#DIS1:${b64(js)}.${fnv(js)}`].filter((x,i,a)=>x!==''||i===a.length-2).join('\n');
   link=(cfg.w?`https://wa.me/${cfg.w}`:'https://wa.me/')+'?text='+encodeURIComponent(text);
   document.getElementById('out').textContent=text;
   document.getElementById('again').href=link;
+  document.getElementById('fotoTip').hidden=!D.length;
   f.hidden=true;document.querySelector('.bar').hidden=true;document.getElementById('done').classList.add('on');
   location.href=link;
 });
